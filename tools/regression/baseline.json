@@ -19,8 +19,8 @@
       }
     },
     "lastRecord": {
-      "at": "2026-11-27T04:56:16.492Z",
-      "reason": "SELFREL-006: 기본값을 마스터플랜 6-A에 동기화(퇴직 2031-01, 인출 시작 57세, 공백기 120만원, ISA 이체 2027-04, 퇴직금 1.6억, O 배당 단가·주가·환율, O 현금 사용 57세)"
+      "at": "2026-12-03T01:41:40.219Z",
+      "reason": "PS-IRPGAP-001: 국민연금 개시 후 IRP1·IRP2 인출을 고정 150만원이 아닌 부족분(목표−연금저축−국민연금−O 현금)까지만으로 변경, 사용자 승인 2026-12-03"
     },
     "rounding": "모든 금액은 Math.round 로 정수 원 단위 저장·비교 (연령별 값은 생일월 스냅샷의 월값×12 연 환산 후 반올림)",
     "scenarioDescriptions": {
@@ -35,23 +35,23 @@
     "default": {
       "ages": {
         "100": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 38186510,
+          "excessTriggeredYear": true,
           "healthIns": 25291164,
           "hiType": "지역가입자",
-          "pensionTax": 16584792,
+          "pensionTax": 6564816,
           "sources": {
+            "IRP2 연금": {
+              "gross": 38306897,
+              "tax": 1264128
+            },
             "O(리얼티인컴) 배당": {
               "gross": 12665232,
-              "tax": 2266068
+              "tax": 2968776
             },
             "국민연금": {
               "gross": 70664175,
               "tax": 2331912
-            },
-            "해외주식 매도": {
-              "gross": 108971066,
-              "tax": 11986812
             }
           }
         },
@@ -208,7 +208,7 @@
           }
         },
         "065": {
-          "excessAnnualTotal": 35677666,
+          "excessAnnualTotal": 16499603,
           "excessTriggeredYear": true,
           "healthIns": 0,
           "hiType": "피부양자",
@@ -225,19 +225,19 @@
           }
         },
         "066": {
-          "excessAnnualTotal": 40433529,
+          "excessAnnualTotal": 17209903,
           "excessTriggeredYear": true,
           "healthIns": 3495060,
           "hiType": "지역가입자",
-          "pensionTax": 4685592,
+          "pensionTax": 3322992,
           "sources": {
             "IRP1 연금": {
-              "gross": 25433529,
-              "tax": 1398840
+              "gross": 2253971,
+              "tax": 123972
             },
             "O(리얼티인컴) 배당": {
               "gross": 4636044,
-              "tax": 783144
+              "tax": 695412
             },
             "국민연금": {
               "gross": 30520235,
@@ -250,19 +250,19 @@
           }
         },
         "067": {
-          "excessAnnualTotal": 41069367,
+          "excessAnnualTotal": 17620227,
           "excessTriggeredYear": true,
           "healthIns": 3705804,
           "hiType": "지역가입자",
-          "pensionTax": 4796292,
+          "pensionTax": 3408456,
           "sources": {
             "IRP1 연금": {
-              "gross": 26069367,
-              "tax": 1433820
+              "gross": 2665617,
+              "tax": 146604
             },
             "O(리얼티인컴) 배당": {
               "gross": 4775124,
-              "tax": 816888
+              "tax": 716268
             },
             "국민연금": {
               "gross": 31283240,
@@ -275,19 +275,19 @@
           }
         },
         "068": {
-          "excessAnnualTotal": 41721101,
+          "excessAnnualTotal": 18040212,
           "excessTriggeredYear": true,
           "healthIns": 3928452,
           "hiType": "지역가입자",
-          "pensionTax": 4909992,
+          "pensionTax": 3496140,
           "sources": {
             "IRP1 연금": {
-              "gross": 26721101,
-              "tax": 1469664
+              "gross": 3086963,
+              "tax": 169788
             },
             "O(리얼티인컴) 배당": {
               "gross": 4918380,
-              "tax": 851736
+              "tax": 737760
             },
             "국민연금": {
               "gross": 32065321,
@@ -300,23 +300,19 @@
           }
         },
         "069": {
-          "excessAnnualTotal": 55691228,
+          "excessAnnualTotal": 18470080,
           "excessTriggeredYear": true,
           "healthIns": 4163724,
           "hiType": "지역가입자",
-          "pensionTax": 5829060,
+          "pensionTax": 3586068,
           "sources": {
             "IRP1 연금": {
-              "gross": 27389129,
-              "tax": 1506408
-            },
-            "IRP2 연금": {
-              "gross": 13302100,
-              "tax": 731616
+              "gross": 3518234,
+              "tax": 193500
             },
             "O(리얼티인컴) 배당": {
               "gross": 5065932,
-              "tax": 958356
+              "tax": 759888
             },
             "국민연금": {
               "gross": 32866954,
@@ -329,23 +325,19 @@
           }
         },
         "070": {
-          "excessAnnualTotal": 57083509,
+          "excessAnnualTotal": 18910061,
           "excessTriggeredYear": true,
           "healthIns": 4412352,
           "hiType": "지역가입자",
-          "pensionTax": 4991700,
+          "pensionTax": 3099216,
           "sources": {
             "IRP1 연금": {
-              "gross": 28073857,
-              "tax": 1235244
-            },
-            "IRP2 연금": {
-              "gross": 14009652,
-              "tax": 616428
+              "gross": 3959659,
+              "tax": 174228
             },
             "O(리얼티인컴) 배당": {
               "gross": 5217912,
-              "tax": 997728
+              "tax": 782688
             },
             "국민연금": {
               "gross": 33688628,
@@ -358,23 +350,19 @@
           }
         },
         "071": {
-          "excessAnnualTotal": 58510597,
+          "excessAnnualTotal": 19360389,
           "excessTriggeredYear": true,
           "healthIns": 4675176,
           "hiType": "지역가입자",
-          "pensionTax": 5142828,
+          "pensionTax": 3179628,
           "sources": {
             "IRP1 연금": {
-              "gross": 28775703,
-              "tax": 1266132
-            },
-            "IRP2 연금": {
-              "gross": 14734893,
-              "tax": 648336
+              "gross": 4411475,
+              "tax": 194100
             },
             "O(리얼티인컴) 배당": {
               "gross": 5374440,
-              "tax": 1049004
+              "tax": 806172
             },
             "국민연금": {
               "gross": 34530844,
@@ -387,23 +375,19 @@
           }
         },
         "072": {
-          "excessAnnualTotal": 59973362,
+          "excessAnnualTotal": 19821302,
           "excessTriggeredYear": true,
           "healthIns": 4953024,
           "hiType": "지역가입자",
-          "pensionTax": 5305092,
+          "pensionTax": 3262140,
           "sources": {
             "IRP1 연금": {
-              "gross": 29495096,
-              "tax": 1297788
-            },
-            "IRP2 연금": {
-              "gross": 15478266,
-              "tax": 681048
+              "gross": 4873920,
+              "tax": 214452
             },
             "O(리얼티인컴) 배당": {
               "gross": 5535684,
-              "tax": 1108920
+              "tax": 830352
             },
             "국민연금": {
               "gross": 35394115,
@@ -416,23 +400,19 @@
           }
         },
         "073": {
-          "excessAnnualTotal": 61472696,
+          "excessAnnualTotal": 20293045,
           "excessTriggeredYear": true,
           "healthIns": 5246784,
           "hiType": "지역가입자",
-          "pensionTax": 5471676,
+          "pensionTax": 3346824,
           "sources": {
             "IRP1 연금": {
-              "gross": 30232473,
-              "tax": 1330224
-            },
-            "IRP2 연금": {
-              "gross": 16240222,
-              "tax": 714564
+              "gross": 5347242,
+              "tax": 235284
             },
             "O(리얼티인컴) 배당": {
               "gross": 5701752,
-              "tax": 1170612
+              "tax": 855264
             },
             "국민연금": {
               "gross": 36278968,
@@ -445,23 +425,19 @@
           }
         },
         "074": {
-          "excessAnnualTotal": 63009513,
+          "excessAnnualTotal": 20775867,
           "excessTriggeredYear": true,
           "healthIns": 5557452,
           "hiType": "지역가입자",
-          "pensionTax": 5642760,
+          "pensionTax": 3433692,
           "sources": {
             "IRP1 연금": {
-              "gross": 30988285,
-              "tax": 1363488
-            },
-            "IRP2 연금": {
-              "gross": 17021228,
-              "tax": 748932
+              "gross": 5831690,
+              "tax": 256596
             },
             "O(리얼티인컴) 배당": {
               "gross": 5872800,
-              "tax": 1234164
+              "tax": 880920
             },
             "국민연금": {
               "gross": 37185942,
@@ -474,19 +450,19 @@
           }
         },
         "075": {
-          "excessAnnualTotal": 64584751,
+          "excessAnnualTotal": 21270025,
           "excessTriggeredYear": true,
           "healthIns": 5886012,
           "hiType": "지역가입자",
-          "pensionTax": 5818428,
+          "pensionTax": 3534804,
           "sources": {
-            "IRP2 연금": {
-              "gross": 49584751,
-              "tax": 2181732
+            "IRP1 연금": {
+              "gross": 6327523,
+              "tax": 278412
             },
             "O(리얼티인컴) 배당": {
               "gross": 6048984,
-              "tax": 1299612
+              "tax": 919308
             },
             "국민연금": {
               "gross": 38115591,
@@ -499,19 +475,19 @@
           }
         },
         "076": {
-          "excessAnnualTotal": 66199370,
+          "excessAnnualTotal": 21775780,
           "excessTriggeredYear": true,
           "healthIns": 6233580,
           "hiType": "지역가입자",
-          "pensionTax": 5998824,
+          "pensionTax": 3646356,
           "sources": {
-            "IRP2 연금": {
-              "gross": 51199370,
-              "tax": 2252772
+            "IRP1 연금": {
+              "gross": 6835003,
+              "tax": 300744
             },
             "O(리얼티인컴) 배당": {
               "gross": 6230460,
-              "tax": 1367040
+              "tax": 966600
             },
             "국민연금": {
               "gross": 39068481,
@@ -524,19 +500,19 @@
           }
         },
         "077": {
-          "excessAnnualTotal": 67854354,
+          "excessAnnualTotal": 22293399,
           "excessTriggeredYear": true,
           "healthIns": 6601308,
           "hiType": "지역가입자",
-          "pensionTax": 6184068,
+          "pensionTax": 3760824,
           "sources": {
-            "IRP2 연금": {
-              "gross": 52854354,
-              "tax": 2325588
+            "IRP1 연금": {
+              "gross": 7354399,
+              "tax": 323592
             },
             "O(리얼티인컴) 배당": {
               "gross": 6417372,
-              "tax": 1436496
+              "tax": 1015248
             },
             "국민연금": {
               "gross": 40045193,
@@ -549,19 +525,19 @@
           }
         },
         "078": {
-          "excessAnnualTotal": 69550713,
+          "excessAnnualTotal": 22823156,
           "excessTriggeredYear": true,
           "healthIns": 6990972,
           "hiType": "지역가입자",
-          "pensionTax": 6374304,
+          "pensionTax": 3878328,
           "sources": {
-            "IRP2 연금": {
-              "gross": 54550713,
-              "tax": 2400228
+            "IRP1 연금": {
+              "gross": 7885985,
+              "tax": 346980
             },
             "O(리얼티인컴) 배당": {
               "gross": 6609888,
-              "tax": 1508040
+              "tax": 1065312
             },
             "국민연금": {
               "gross": 41046322,
@@ -574,19 +550,19 @@
           }
         },
         "079": {
-          "excessAnnualTotal": 71289481,
+          "excessAnnualTotal": 23365328,
           "excessTriggeredYear": true,
           "healthIns": 7415100,
           "hiType": "지역가입자",
-          "pensionTax": 6569676,
+          "pensionTax": 3998940,
           "sources": {
-            "IRP2 연금": {
-              "gross": 56289481,
-              "tax": 2476740
+            "IRP1 연금": {
+              "gross": 8430042,
+              "tax": 370920
             },
             "O(리얼티인컴) 배당": {
               "gross": 6808188,
-              "tax": 1581744
+              "tax": 1116828
             },
             "국민연금": {
               "gross": 42072480,
@@ -599,19 +575,19 @@
           }
         },
         "080": {
-          "excessAnnualTotal": 73071718,
+          "excessAnnualTotal": 23920203,
           "excessTriggeredYear": true,
           "healthIns": 7863972,
           "hiType": "지역가입자",
-          "pensionTax": 5492148,
+          "pensionTax": 3384516,
           "sources": {
-            "IRP2 연금": {
-              "gross": 58071718,
-              "tax": 1916364
+            "IRP1 연금": {
+              "gross": 8986859,
+              "tax": 296568
             },
             "O(리얼티인컴) 배당": {
               "gross": 7012428,
-              "tax": 1657680
+              "tax": 1169844
             },
             "국민연금": {
               "gross": 43124292,
@@ -624,19 +600,19 @@
           }
         },
         "081": {
-          "excessAnnualTotal": 74898511,
+          "excessAnnualTotal": 24488072,
           "excessTriggeredYear": true,
           "healthIns": 8339136,
           "hiType": "지역가입자",
-          "pensionTax": 5666244,
+          "pensionTax": 3493476,
           "sources": {
-            "IRP2 연금": {
-              "gross": 59898511,
-              "tax": 1976652
+            "IRP1 연금": {
+              "gross": 9556727,
+              "tax": 315372
             },
             "O(리얼티인컴) 배당": {
               "gross": 7222800,
-              "tax": 1735908
+              "tax": 1224420
             },
             "국민연금": {
               "gross": 44202400,
@@ -649,19 +625,19 @@
           }
         },
         "082": {
-          "excessAnnualTotal": 76770973,
+          "excessAnnualTotal": 25069234,
           "excessTriggeredYear": true,
           "healthIns": 8842212,
           "hiType": "지역가입자",
-          "pensionTax": 5845104,
+          "pensionTax": 3605364,
           "sources": {
-            "IRP2 연금": {
-              "gross": 61770973,
-              "tax": 2038440
+            "IRP1 연금": {
+              "gross": 10139949,
+              "tax": 334620
             },
             "O(리얼티인컴) 배당": {
               "gross": 7439484,
-              "tax": 1816512
+              "tax": 1280592
             },
             "국민연금": {
               "gross": 45307460,
@@ -674,19 +650,19 @@
           }
         },
         "083": {
-          "excessAnnualTotal": 78690248,
+          "excessAnnualTotal": 25663993,
           "excessTriggeredYear": true,
           "healthIns": 9374880,
           "hiType": "지역가입자",
-          "pensionTax": 6028860,
+          "pensionTax": 3720240,
           "sources": {
-            "IRP2 연금": {
-              "gross": 63690248,
-              "tax": 2101776
+            "IRP1 연금": {
+              "gross": 10736829,
+              "tax": 354312
             },
             "O(리얼티인컴) 배당": {
               "gross": 7662672,
-              "tax": 1899564
+              "tax": 1338408
             },
             "국민연금": {
               "gross": 46440146,
@@ -699,19 +675,19 @@
           }
         },
         "084": {
-          "excessAnnualTotal": 80657504,
+          "excessAnnualTotal": 26272662,
           "excessTriggeredYear": true,
           "healthIns": 9938988,
           "hiType": "지역가입자",
-          "pensionTax": 6217668,
+          "pensionTax": 3838248,
           "sources": {
-            "IRP2 연금": {
-              "gross": 65657504,
-              "tax": 2166696
+            "IRP1 연금": {
+              "gross": 11347684,
+              "tax": 374472
             },
             "O(리얼티인컴) 배당": {
               "gross": 7892556,
-              "tax": 1985136
+              "tax": 1397940
             },
             "국민연금": {
               "gross": 47601150,
@@ -724,19 +700,19 @@
           }
         },
         "085": {
-          "excessAnnualTotal": 82673942,
+          "excessAnnualTotal": 26895560,
           "excessTriggeredYear": true,
           "healthIns": 10536456,
           "hiType": "지역가입자",
-          "pensionTax": 6411648,
+          "pensionTax": 3959448,
           "sources": {
-            "IRP2 연금": {
-              "gross": 67673942,
-              "tax": 2233236
+            "IRP1 연금": {
+              "gross": 11972833,
+              "tax": 395100
             },
             "O(리얼티인컴) 배당": {
               "gross": 8129328,
-              "tax": 2073300
+              "tax": 1459236
             },
             "국민연금": {
               "gross": 48791179,
@@ -749,19 +725,19 @@
           }
         },
         "086": {
-          "excessAnnualTotal": 84740790,
+          "excessAnnualTotal": 27533013,
           "excessTriggeredYear": true,
           "healthIns": 11169372,
           "hiType": "지역가입자",
-          "pensionTax": 6610944,
+          "pensionTax": 4083924,
           "sources": {
-            "IRP2 연금": {
-              "gross": 69740790,
-              "tax": 2301444
+            "IRP1 연금": {
+              "gross": 12612604,
+              "tax": 416220
             },
             "O(리얼티인컴) 배당": {
               "gross": 8373204,
-              "tax": 2164140
+              "tax": 1522344
             },
             "국민연금": {
               "gross": 50010958,
@@ -774,19 +750,19 @@
           }
         },
         "087": {
-          "excessAnnualTotal": 86859310,
+          "excessAnnualTotal": 28185355,
           "excessTriggeredYear": true,
           "healthIns": 11839944,
           "hiType": "지역가입자",
-          "pensionTax": 6815724,
+          "pensionTax": 4211760,
           "sources": {
-            "IRP2 연금": {
-              "gross": 71859310,
-              "tax": 2371356
+            "IRP1 연금": {
+              "gross": 13267333,
+              "tax": 437820
             },
             "O(리얼티인컴) 배당": {
               "gross": 8624400,
-              "tax": 2257752
+              "tax": 1587324
             },
             "국민연금": {
               "gross": 51261232,
@@ -799,19 +775,19 @@
           }
         },
         "088": {
-          "excessAnnualTotal": 89030793,
+          "excessAnnualTotal": 28852925,
           "excessTriggeredYear": true,
           "healthIns": 12492564,
           "hiType": "지역가입자",
-          "pensionTax": 7026144,
+          "pensionTax": 4343088,
           "sources": {
-            "IRP2 연금": {
-              "gross": 74030793,
-              "tax": 2443020
+            "IRP1 연금": {
+              "gross": 13937362,
+              "tax": 459936
             },
             "O(리얼티인컴) 배당": {
               "gross": 8883144,
-              "tax": 2354208
+              "tax": 1654236
             },
             "국민연금": {
               "gross": 52542763,
@@ -824,19 +800,19 @@
           }
         },
         "089": {
-          "excessAnnualTotal": 91256562,
+          "excessAnnualTotal": 29536073,
           "excessTriggeredYear": true,
           "healthIns": 13151712,
           "hiType": "지역가입자",
-          "pensionTax": 7242324,
+          "pensionTax": 4477956,
           "sources": {
-            "IRP2 연금": {
-              "gross": 76256562,
-              "tax": 2516472
+            "IRP1 연금": {
+              "gross": 14623043,
+              "tax": 482556
             },
             "O(리얼티인컴) 배당": {
               "gross": 9149628,
-              "tax": 2453592
+              "tax": 1723140
             },
             "국민연금": {
               "gross": 53856332,
@@ -849,19 +825,19 @@
           }
         },
         "090": {
-          "excessAnnualTotal": 93537976,
+          "excessAnnualTotal": 30235154,
           "excessTriggeredYear": true,
           "healthIns": 13849008,
           "hiType": "지역가입자",
-          "pensionTax": 7464456,
+          "pensionTax": 4616520,
           "sources": {
-            "IRP2 연금": {
-              "gross": 93537976,
-              "tax": 3086748
+            "IRP1 연금": {
+              "gross": 30324733,
+              "tax": 1000716
             },
             "O(리얼티인컴) 배당": {
               "gross": 9424116,
-              "tax": 2556012
+              "tax": 1794108
             },
             "국민연금": {
               "gross": 55202740,
@@ -870,19 +846,19 @@
           }
         },
         "091": {
-          "excessAnnualTotal": 95876426,
+          "excessAnnualTotal": 30950532,
           "excessTriggeredYear": true,
           "healthIns": 14586912,
           "hiType": "지역가입자",
-          "pensionTax": 7699548,
+          "pensionTax": 4764708,
           "sources": {
             "IRP2 연금": {
-              "gross": 95876426,
-              "tax": 3163920
+              "gross": 31042799,
+              "tax": 1024416
             },
             "O(리얼티인컴) 배당": {
               "gross": 9706848,
-              "tax": 2668392
+              "tax": 1873056
             },
             "국민연금": {
               "gross": 56582809,
@@ -891,19 +867,19 @@
           }
         },
         "092": {
-          "excessAnnualTotal": 98273336,
+          "excessAnnualTotal": 31682580,
           "excessTriggeredYear": true,
           "healthIns": 16738320,
           "hiType": "지역가입자",
-          "pensionTax": 7942704,
+          "pensionTax": 4943448,
           "sources": {
             "IRP2 연금": {
-              "gross": 98273336,
-              "tax": 3243024
+              "gross": 31777615,
+              "tax": 1048656
             },
             "O(리얼티인컴) 배당": {
               "gross": 9998052,
-              "tax": 2785764
+              "tax": 1980876
             },
             "국민연금": {
               "gross": 57997379,
@@ -912,19 +888,19 @@
           }
         },
         "093": {
-          "excessAnnualTotal": 100730170,
+          "excessAnnualTotal": 32431677,
           "excessTriggeredYear": true,
           "healthIns": 17606616,
           "hiType": "지역가입자",
-          "pensionTax": 8192592,
+          "pensionTax": 5127156,
           "sources": {
             "IRP2 연금": {
-              "gross": 100730170,
-              "tax": 3324096
+              "gross": 32529564,
+              "tax": 1073472
             },
             "O(리얼티인컴) 배당": {
               "gross": 10297992,
-              "tax": 2906736
+              "tax": 2091924
             },
             "국민연금": {
               "gross": 59447313,
@@ -933,19 +909,19 @@
           }
         },
         "094": {
-          "excessAnnualTotal": 65770623,
+          "excessAnnualTotal": 33198214,
           "excessTriggeredYear": true,
           "healthIns": 18525204,
           "hiType": "지역가입자",
-          "pensionTax": 8449392,
+          "pensionTax": 5315976,
           "sources": {
             "IRP2 연금": {
-              "gross": 103248424,
-              "tax": 3407196
+              "gross": 33299036,
+              "tax": 1098864
             },
             "O(리얼티인컴) 배당": {
               "gross": 10606932,
-              "tax": 3031392
+              "tax": 2206308
             },
             "국민연금": {
               "gross": 60933496,
@@ -954,107 +930,107 @@
           }
         },
         "095": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 33982585,
+          "excessTriggeredYear": true,
           "healthIns": 19497324,
           "hiType": "지역가입자",
-          "pensionTax": 14491932,
+          "pensionTax": 5510052,
           "sources": {
+            "IRP2 연금": {
+              "gross": 34086433,
+              "tax": 1124856
+            },
             "O(리얼티인컴) 배당": {
               "gross": 10925136,
-              "tax": 1811100
+              "tax": 2324124
             },
             "국민연금": {
               "gross": 62456834,
               "tax": 2061072
-            },
-            "해외주식 매도": {
-              "gross": 96543267,
-              "tax": 10619760
             }
           }
         },
         "096": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 34785199,
+          "excessTriggeredYear": true,
           "healthIns": 20526480,
           "hiType": "지역가입자",
-          "pensionTax": 14889696,
+          "pensionTax": 5709528,
           "sources": {
+            "IRP2 연금": {
+              "gross": 34892162,
+              "tax": 1151436
+            },
             "O(리얼티인컴) 배당": {
               "gross": 11252892,
-              "tax": 1896948
+              "tax": 2445492
             },
             "국민연금": {
               "gross": 64018254,
               "tax": 2112600
-            },
-            "해외주식 매도": {
-              "gross": 98910416,
-              "tax": 10880148
             }
           }
         },
         "097": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 35606469,
+          "excessTriggeredYear": true,
           "healthIns": 21616320,
           "hiType": "지역가입자",
-          "pensionTax": 15297576,
+          "pensionTax": 5914596,
           "sources": {
+            "IRP2 연금": {
+              "gross": 35716641,
+              "tax": 1178652
+            },
             "O(리얼티인컴) 배당": {
               "gross": 11590476,
-              "tax": 1985280
+              "tax": 2570532
             },
             "국민연금": {
               "gross": 65618711,
               "tax": 2165412
-            },
-            "해외주식 매도": {
-              "gross": 101335356,
-              "tax": 11146884
             }
           }
         },
         "098": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 36446821,
+          "excessTriggeredYear": true,
           "healthIns": 22770864,
           "hiType": "지역가입자",
-          "pensionTax": 15715896,
+          "pensionTax": 6125388,
           "sources": {
+            "IRP2 연금": {
+              "gross": 36560297,
+              "tax": 1206492
+            },
             "O(리얼티인컴) 배당": {
               "gross": 11938200,
-              "tax": 2076192
+              "tax": 2699340
             },
             "국민연금": {
               "gross": 67259179,
               "tax": 2219556
-            },
-            "해외주식 매도": {
-              "gross": 103819478,
-              "tax": 11420148
             }
           }
         },
         "099": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 37306686,
+          "excessTriggeredYear": true,
           "healthIns": 23994312,
           "hiType": "지역가입자",
-          "pensionTax": 16144860,
+          "pensionTax": 6342072,
           "sources": {
+            "IRP2 연금": {
+              "gross": 37423567,
+              "tax": 1234980
+            },
             "O(리얼티인컴) 배당": {
               "gross": 12296340,
-              "tax": 2169756
+              "tax": 2832048
             },
             "국민연금": {
               "gross": 68940658,
               "tax": 2275044
-            },
-            "해외주식 매도": {
-              "gross": 106364223,
-              "tax": 11700060
             }
           }
         }
@@ -1070,20 +1046,28 @@
         "연금저축_비과세원금": 90484538,
         "해외주식": 89716692
       },
-      "total100": 1039368286
+      "total100": 10871504850
     },
     "excessmode-comprehensive": {
       "ages": {
         "100": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 23555328,
+          "excessAnnualTotal": 38186510,
+          "excessTriggeredYear": true,
+          "healthIns": 30466968,
           "hiType": "지역가입자",
-          "pensionTax": 2331912,
+          "pensionTax": 24451020,
           "sources": {
+            "IRP2 연금": {
+              "gross": 38306897,
+              "tax": 7551708
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 12665232,
+              "tax": 2968776
+            },
             "국민연금": {
               "gross": 70664175,
-              "tax": 2331912
+              "tax": 13930536
             }
           }
         },
@@ -1240,11 +1224,11 @@
           }
         },
         "065": {
-          "excessAnnualTotal": 63432389,
+          "excessAnnualTotal": 44838123,
           "excessTriggeredYear": true,
-          "healthIns": 7331988,
+          "healthIns": 5524932,
           "hiType": "지역가입자",
-          "pensionTax": 7065444,
+          "pensionTax": 5769432,
           "sources": {
             "O(리얼티인컴) 배당": {
               "gross": 4501008,
@@ -1252,45 +1236,41 @@
             },
             "연금저축 (과세)": {
               "gross": 50453504,
-              "tax": 6390288
+              "tax": 5094276
             }
           }
         },
         "066": {
-          "excessAnnualTotal": 59369239,
+          "excessAnnualTotal": 39659236,
           "excessTriggeredYear": true,
-          "healthIns": 9351300,
+          "healthIns": 7407084,
           "hiType": "지역가입자",
-          "pensionTax": 19012440,
+          "pensionTax": 12348432,
           "sources": {
-            "IRP1 연금": {
-              "gross": 25433529,
-              "tax": 4249464
-            },
             "O(리얼티인컴) 배당": {
               "gross": 4636044,
-              "tax": 1023060
+              "tax": 846948
             },
             "국민연금": {
               "gross": 30520235,
-              "tax": 5099352
+              "tax": 4268592
             },
             "연금저축 (과세)": {
               "gross": 51714842,
-              "tax": 8640564
+              "tax": 7232892
             }
           }
         },
         "067": {
-          "excessAnnualTotal": 26069367,
+          "excessAnnualTotal": 17620227,
           "excessTriggeredYear": true,
-          "healthIns": 6315876,
+          "healthIns": 5469948,
           "hiType": "지역가입자",
-          "pensionTax": 7308456,
+          "pensionTax": 5919168,
           "sources": {
             "IRP1 연금": {
-              "gross": 26069367,
-              "tax": 2996448
+              "gross": 17665617,
+              "tax": 1877724
             },
             "O(리얼티인컴) 배당": {
               "gross": 4775124,
@@ -1298,20 +1278,20 @@
             },
             "국민연금": {
               "gross": 31283240,
-              "tax": 3595740
+              "tax": 3325176
             }
           }
         },
         "068": {
-          "excessAnnualTotal": 26721101,
+          "excessAnnualTotal": 18040212,
           "excessTriggeredYear": true,
-          "healthIns": 6643908,
+          "healthIns": 5761740,
           "hiType": "지역가입자",
-          "pensionTax": 7566516,
+          "pensionTax": 6139212,
           "sources": {
             "IRP1 연금": {
-              "gross": 26721101,
-              "tax": 3103980
+              "gross": 18086963,
+              "tax": 1947984
             },
             "O(리얼티인컴) 배당": {
               "gross": 4918380,
@@ -1319,634 +1299,658 @@
             },
             "국민연금": {
               "gross": 32065321,
-              "tax": 3724776
+              "tax": 3453468
             }
           }
         },
         "069": {
-          "excessAnnualTotal": 55691228,
+          "excessAnnualTotal": 18470080,
           "excessTriggeredYear": true,
-          "healthIns": 9908088,
+          "healthIns": 6068844,
           "hiType": "지역가입자",
-          "pensionTax": 15625728,
+          "pensionTax": 6364752,
           "sources": {
             "IRP1 연금": {
-              "gross": 27389129,
-              "tax": 4536300
-            },
-            "IRP2 연금": {
-              "gross": 28302100,
-              "tax": 4687512
+              "gross": 18518234,
+              "tax": 2019888
             },
             "O(리얼티인컴) 배당": {
               "gross": 5065932,
-              "tax": 958356
+              "tax": 759888
             },
             "국민연금": {
               "gross": 32866954,
-              "tax": 5443560
+              "tax": 3584976
             }
           }
         },
         "070": {
-          "excessAnnualTotal": 57083509,
+          "excessAnnualTotal": 18910061,
           "excessTriggeredYear": true,
-          "healthIns": 10388652,
+          "healthIns": 6392136,
           "hiType": "지역가입자",
-          "pensionTax": 16249584,
+          "pensionTax": 6595956,
           "sources": {
             "IRP1 연금": {
-              "gross": 28073857,
-              "tax": 4717068
-            },
-            "IRP2 연금": {
-              "gross": 29009652,
-              "tax": 4874304
+              "gross": 18959659,
+              "tax": 2093472
             },
             "O(리얼티인컴) 배당": {
               "gross": 5217912,
-              "tax": 997728
+              "tax": 782688
             },
             "국민연금": {
               "gross": 33688628,
-              "tax": 5660484
+              "tax": 3719796
             }
           }
         },
         "071": {
-          "excessAnnualTotal": 58510597,
+          "excessAnnualTotal": 19360389,
           "excessTriggeredYear": true,
-          "healthIns": 10892772,
+          "healthIns": 6732504,
           "hiType": "지역가입자",
-          "pensionTax": 16899936,
+          "pensionTax": 6832932,
           "sources": {
             "IRP1 연금": {
-              "gross": 28775703,
-              "tax": 4902348
-            },
-            "IRP2 연금": {
-              "gross": 29734893,
-              "tax": 5065764
+              "gross": 19411475,
+              "tax": 2168772
             },
             "O(리얼티인컴) 배당": {
               "gross": 5374440,
-              "tax": 1049004
+              "tax": 806172
             },
             "국민연금": {
               "gross": 34530844,
-              "tax": 5882820
+              "tax": 3857988
             }
           }
         },
         "072": {
-          "excessAnnualTotal": 59973362,
+          "excessAnnualTotal": 19821302,
           "excessTriggeredYear": true,
-          "healthIns": 11421648,
+          "healthIns": 7090908,
           "hiType": "지역가입자",
-          "pensionTax": 17573928,
+          "pensionTax": 7075836,
           "sources": {
             "IRP1 연금": {
-              "gross": 29495096,
-              "tax": 5092272
-            },
-            "IRP2 연금": {
-              "gross": 30478266,
-              "tax": 5262012
+              "gross": 19873920,
+              "tax": 2245824
             },
             "O(리얼티인컴) 배당": {
               "gross": 5535684,
-              "tax": 1108920
+              "tax": 830352
             },
             "국민연금": {
               "gross": 35394115,
-              "tax": 6110724
+              "tax": 3999660
             }
           }
         },
         "073": {
-          "excessAnnualTotal": 61472696,
+          "excessAnnualTotal": 20293045,
           "excessTriggeredYear": true,
-          "healthIns": 11976576,
+          "healthIns": 7468392,
           "hiType": "지역가입자",
-          "pensionTax": 18356004,
+          "pensionTax": 7324848,
           "sources": {
             "IRP1 연금": {
-              "gross": 30232473,
-              "tax": 5315064
-            },
-            "IRP2 연금": {
-              "gross": 31240222,
-              "tax": 5492244
+              "gross": 20347242,
+              "tax": 2324688
             },
             "O(리얼티인컴) 배당": {
               "gross": 5701752,
-              "tax": 1170612
+              "tax": 855264
             },
             "국민연금": {
               "gross": 36278968,
-              "tax": 6378084
+              "tax": 4144896
             }
           }
         },
         "074": {
-          "excessAnnualTotal": 63009513,
+          "excessAnnualTotal": 20775867,
           "excessTriggeredYear": true,
-          "healthIns": 12558948,
+          "healthIns": 7866024,
           "hiType": "지역가입자",
-          "pensionTax": 19360416,
+          "pensionTax": 7580064,
           "sources": {
             "IRP1 연금": {
-              "gross": 30988285,
-              "tax": 5606052
-            },
-            "IRP2 연금": {
-              "gross": 32021228,
-              "tax": 5792928
+              "gross": 20831690,
+              "tax": 2405376
             },
             "O(리얼티인컴) 배당": {
               "gross": 5872800,
-              "tax": 1234164
+              "tax": 880920
             },
             "국민연금": {
               "gross": 37185942,
-              "tax": 6727272
+              "tax": 4293768
             }
           }
         },
         "075": {
-          "excessAnnualTotal": 64584751,
+          "excessAnnualTotal": 21270025,
           "excessTriggeredYear": true,
-          "healthIns": 13170204,
+          "healthIns": 8284956,
           "hiType": "지역가입자",
-          "pensionTax": 20390244,
+          "pensionTax": 7891860,
           "sources": {
             "IRP2 연금": {
-              "gross": 64584751,
-              "tax": 12005448
+              "gross": 21327523,
+              "tax": 2501676
             },
             "O(리얼티인컴) 배당": {
               "gross": 6048984,
-              "tax": 1299612
+              "tax": 919308
             },
             "국민연금": {
               "gross": 38115591,
-              "tax": 7085184
+              "tax": 4470876
             }
           }
         },
         "076": {
-          "excessAnnualTotal": 66199370,
+          "excessAnnualTotal": 21775780,
           "excessTriggeredYear": true,
-          "healthIns": 13811880,
+          "healthIns": 8726400,
           "hiType": "지역가입자",
-          "pensionTax": 21446160,
+          "pensionTax": 8324640,
           "sources": {
             "IRP2 연금": {
-              "gross": 66199370,
-              "tax": 12627072
+              "gross": 21835003,
+              "tax": 2637996
             },
             "O(리얼티인컴) 배당": {
               "gross": 6230460,
-              "tax": 1367040
+              "tax": 966600
             },
             "국민연금": {
               "gross": 39068481,
-              "tax": 7452048
+              "tax": 4720044
             }
           }
         },
         "077": {
-          "excessAnnualTotal": 67854354,
+          "excessAnnualTotal": 22293399,
           "excessTriggeredYear": true,
-          "healthIns": 14485584,
+          "healthIns": 9191676,
           "hiType": "지역가입자",
-          "pensionTax": 22528824,
+          "pensionTax": 8768220,
           "sources": {
             "IRP2 연금": {
-              "gross": 67854354,
-              "tax": 13264248
+              "gross": 22354399,
+              "tax": 2777472
             },
             "O(리얼티인컴) 배당": {
               "gross": 6417372,
-              "tax": 1436496
+              "tax": 1015248
             },
             "국민연금": {
               "gross": 40045193,
-              "tax": 7828080
+              "tax": 4975500
             }
           }
         },
         "078": {
-          "excessAnnualTotal": 69550713,
+          "excessAnnualTotal": 22823156,
           "excessTriggeredYear": true,
-          "healthIns": 15193572,
+          "healthIns": 9682680,
           "hiType": "지역가입자",
-          "pensionTax": 23638908,
+          "pensionTax": 9222864,
           "sources": {
             "IRP2 연금": {
-              "gross": 69550713,
-              "tax": 13917348
+              "gross": 22885985,
+              "tax": 2920176
             },
             "O(리얼티인컴) 배당": {
               "gross": 6609888,
-              "tax": 1508040
+              "tax": 1065312
             },
             "국민연금": {
               "gross": 41046322,
-              "tax": 8213520
+              "tax": 5237376
             }
           }
         },
         "079": {
-          "excessAnnualTotal": 71289481,
+          "excessAnnualTotal": 23365328,
           "excessTriggeredYear": true,
-          "healthIns": 15948864,
+          "healthIns": 10212060,
           "hiType": "지역가입자",
-          "pensionTax": 24777096,
+          "pensionTax": 9688872,
           "sources": {
             "IRP2 연금": {
-              "gross": 71289481,
-              "tax": 14586768
+              "gross": 23430042,
+              "tax": 3066192
             },
             "O(리얼티인컴) 배당": {
               "gross": 6808188,
-              "tax": 1581744
+              "tax": 1116828
             },
             "국민연금": {
               "gross": 42072480,
-              "tax": 8608584
+              "tax": 5505852
             }
           }
         },
         "080": {
-          "excessAnnualTotal": 73071718,
+          "excessAnnualTotal": 23920203,
           "excessTriggeredYear": true,
-          "healthIns": 16742292,
+          "healthIns": 10770324,
           "hiType": "지역가입자",
-          "pensionTax": 25944144,
+          "pensionTax": 10166520,
           "sources": {
             "IRP2 연금": {
-              "gross": 73071718,
-              "tax": 15272928
+              "gross": 23986859,
+              "tax": 3215592
             },
             "O(리얼티인컴) 배당": {
               "gross": 7012428,
-              "tax": 1657680
+              "tax": 1169844
             },
             "국민연금": {
               "gross": 43124292,
-              "tax": 9013536
+              "tax": 5781084
             }
           }
         },
         "081": {
-          "excessAnnualTotal": 74898511,
+          "excessAnnualTotal": 24488072,
           "excessTriggeredYear": true,
-          "healthIns": 17575920,
+          "healthIns": 11359104,
           "hiType": "지역가입자",
-          "pensionTax": 27140760,
+          "pensionTax": 10656120,
           "sources": {
             "IRP2 연금": {
-              "gross": 74898511,
-              "tax": 15976248
+              "gross": 24556727,
+              "tax": 3368448
             },
             "O(리얼티인컴) 배당": {
               "gross": 7222800,
-              "tax": 1735908
+              "tax": 1224420
             },
             "국민연금": {
               "gross": 44202400,
-              "tax": 9428604
+              "tax": 6063252
             }
           }
         },
         "082": {
-          "excessAnnualTotal": 76770973,
+          "excessAnnualTotal": 25069234,
           "excessTriggeredYear": true,
-          "healthIns": 18451932,
+          "healthIns": 11980212,
           "hiType": "지역가입자",
-          "pensionTax": 28367712,
+          "pensionTax": 11157948,
           "sources": {
             "IRP2 연금": {
-              "gross": 76770973,
-              "tax": 16697148
+              "gross": 25139949,
+              "tax": 3524844
             },
             "O(리얼티인컴) 배당": {
               "gross": 7439484,
-              "tax": 1816512
+              "tax": 1280592
             },
             "국민연금": {
               "gross": 45307460,
-              "tax": 9854052
+              "tax": 6352512
             }
           }
         },
         "083": {
-          "excessAnnualTotal": 78690248,
+          "excessAnnualTotal": 25663993,
           "excessTriggeredYear": true,
-          "healthIns": 19372596,
+          "healthIns": 12635532,
           "hiType": "지역가입자",
-          "pensionTax": 29625756,
+          "pensionTax": 11672328,
           "sources": {
             "IRP2 연금": {
-              "gross": 78690248,
-              "tax": 17436060
+              "gross": 25736829,
+              "tax": 3684864
             },
             "O(리얼티인컴) 배당": {
               "gross": 7662672,
-              "tax": 1899564
+              "tax": 1338408
             },
             "국민연금": {
               "gross": 46440146,
-              "tax": 10290132
+              "tax": 6649056
             }
           }
         },
         "084": {
-          "excessAnnualTotal": 80657504,
+          "excessAnnualTotal": 26272662,
           "excessTriggeredYear": true,
-          "healthIns": 20340360,
+          "healthIns": 13327044,
           "hiType": "지역가입자",
-          "pensionTax": 30915720,
+          "pensionTax": 12199584,
           "sources": {
             "IRP2 연금": {
-              "gross": 80657504,
-              "tax": 18193464
+              "gross": 26347684,
+              "tax": 3848580
             },
             "O(리얼티인컴) 배당": {
               "gross": 7892556,
-              "tax": 1985136
+              "tax": 1397940
             },
             "국민연금": {
               "gross": 47601150,
-              "tax": 10737120
+              "tax": 6953064
             }
           }
         },
         "085": {
-          "excessAnnualTotal": 20337808,
+          "excessAnnualTotal": 26895560,
           "excessTriggeredYear": true,
-          "healthIns": 13198524,
+          "healthIns": 14056872,
           "hiType": "지역가입자",
-          "pensionTax": 20212164,
+          "pensionTax": 12740040,
           "sources": {
             "IRP2 연금": {
-              "gross": 82673942,
-              "tax": 11406912
+              "gross": 26972833,
+              "tax": 4016088
             },
             "O(리얼티인컴) 배당": {
               "gross": 8129328,
-              "tax": 2073300
+              "tax": 1459236
             },
             "국민연금": {
               "gross": 48791179,
-              "tax": 6731952
+              "tax": 7264716
             }
           }
         },
         "086": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 11169372,
+          "excessAnnualTotal": 27533013,
+          "excessTriggeredYear": true,
+          "healthIns": 14827272,
           "hiType": "지역가입자",
-          "pensionTax": 11444928,
+          "pensionTax": 13294020,
           "sources": {
+            "IRP2 연금": {
+              "gross": 27612604,
+              "tax": 4187472
+            },
             "O(리얼티인컴) 배당": {
               "gross": 8373204,
-              "tax": 1255980
+              "tax": 1522344
             },
             "국민연금": {
               "gross": 50010958,
-              "tax": 1650360
-            },
-            "해외주식 매도": {
-              "gross": 77623566,
-              "tax": 8538588
+              "tax": 7584204
             }
           }
         },
         "087": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 11839944,
+          "excessAnnualTotal": 28185355,
+          "excessTriggeredYear": true,
+          "healthIns": 15640680,
           "hiType": "지역가입자",
-          "pensionTax": 11733420,
+          "pensionTax": 13861872,
           "sources": {
+            "IRP2 연금": {
+              "gross": 28267333,
+              "tax": 4362816
+            },
             "O(리얼티인컴) 배당": {
               "gross": 8624400,
-              "tax": 1293660
+              "tax": 1587324
             },
             "국민연금": {
               "gross": 51261232,
-              "tax": 1691616
-            },
-            "해외주식 매도": {
-              "gross": 79528570,
-              "tax": 8748144
+              "tax": 7911732
             }
           }
         },
         "088": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 12492564,
+          "excessAnnualTotal": 28852925,
+          "excessTriggeredYear": true,
+          "healthIns": 16403280,
           "hiType": "지역가입자",
-          "pensionTax": 12029196,
+          "pensionTax": 14443944,
           "sources": {
+            "IRP2 연금": {
+              "gross": 28937362,
+              "tax": 4542216
+            },
             "O(리얼티인컴) 배당": {
               "gross": 8883144,
-              "tax": 1332468
+              "tax": 1654236
             },
             "국민연금": {
               "gross": 52542763,
-              "tax": 1733916
-            },
-            "해외주식 매도": {
-              "gross": 81480129,
-              "tax": 8962812
+              "tax": 8247492
             }
           }
         },
         "089": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 13151712,
+          "excessAnnualTotal": 29536073,
+          "excessTriggeredYear": true,
+          "healthIns": 17155044,
           "hiType": "지역가입자",
-          "pensionTax": 12332436,
+          "pensionTax": 15040608,
           "sources": {
+            "IRP2 연금": {
+              "gross": 29623043,
+              "tax": 4725768
+            },
             "O(리얼티인컴) 배당": {
               "gross": 9149628,
-              "tax": 1372440
+              "tax": 1723140
             },
             "국민연금": {
               "gross": 53856332,
-              "tax": 1777260
-            },
-            "해외주식 매도": {
-              "gross": 83479374,
-              "tax": 9182736
+              "tax": 8591700
             }
           }
         },
         "090": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 13849008,
+          "excessAnnualTotal": 30235154,
+          "excessTriggeredYear": true,
+          "healthIns": 17947080,
           "hiType": "지역가입자",
-          "pensionTax": 12646296,
+          "pensionTax": 15652224,
           "sources": {
+            "IRP2 연금": {
+              "gross": 30324733,
+              "tax": 4913556
+            },
             "O(리얼티인컴) 배당": {
               "gross": 9424116,
-              "tax": 1416576
+              "tax": 1794108
             },
             "국민연금": {
               "gross": 55202740,
-              "tax": 1821696
-            },
-            "해외주식 매도": {
-              "gross": 85527472,
-              "tax": 9408024
+              "tax": 8944560
             }
           }
         },
         "091": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 14586912,
+          "excessAnnualTotal": 30950532,
+          "excessTriggeredYear": true,
+          "healthIns": 18781944,
           "hiType": "지역가입자",
-          "pensionTax": 12985284,
+          "pensionTax": 16285032,
           "sources": {
+            "IRP2 연금": {
+              "gross": 31042799,
+              "tax": 5105676
+            },
             "O(리얼티인컴) 배당": {
               "gross": 9706848,
-              "tax": 1479228
+              "tax": 1873056
             },
             "국민연금": {
               "gross": 56582809,
-              "tax": 1867236
-            },
-            "해외주식 매도": {
-              "gross": 87625610,
-              "tax": 9638820
+              "tax": 9306300
             }
           }
         },
         "092": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 15368040,
+          "excessAnnualTotal": 31682580,
+          "excessTriggeredYear": true,
+          "healthIns": 21032580,
           "hiType": "지역가입자",
-          "pensionTax": 13111116,
+          "pensionTax": 16960236,
           "sources": {
+            "IRP2 연금": {
+              "gross": 31777615,
+              "tax": 5302236
+            },
             "O(리얼티인컴) 배당": {
-              "gross": 6851916,
-              "tax": 1027788
+              "gross": 9998052,
+              "tax": 1980876
             },
             "국민연금": {
               "gross": 57997379,
-              "tax": 1913916
-            },
-            "해외주식 매도": {
-              "gross": 92449208,
-              "tax": 10169412
+              "tax": 9677124
             }
           }
         },
         "093": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 16195212,
+          "excessAnnualTotal": 32431677,
+          "excessTriggeredYear": true,
+          "healthIns": 22002396,
           "hiType": "지역가입자",
-          "pensionTax": 13139568,
+          "pensionTax": 17652540,
           "sources": {
+            "IRP2 연금": {
+              "gross": 32529564,
+              "tax": 5503344
+            },
             "O(리얼티인컴) 배당": {
-              "gross": 1725444,
-              "tax": 258816
+              "gross": 10297992,
+              "tax": 2091924
             },
             "국민연금": {
               "gross": 59447313,
-              "tax": 1961760
-            },
-            "해외주식 매도": {
-              "gross": 99263542,
-              "tax": 10918992
+              "tax": 10057272
             }
           }
         },
         "094": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 17071464,
+          "excessAnnualTotal": 33198214,
+          "excessTriggeredYear": true,
+          "healthIns": 23024904,
           "hiType": "지역가입자",
-          "pensionTax": 2010804,
+          "pensionTax": 18362364,
           "sources": {
+            "IRP2 연금": {
+              "gross": 33299036,
+              "tax": 5709084
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 10606932,
+              "tax": 2206308
+            },
             "국민연금": {
               "gross": 60933496,
-              "tax": 2010804
+              "tax": 10446972
             }
           }
         },
         "095": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 17999964,
+          "excessAnnualTotal": 33982585,
+          "excessTriggeredYear": true,
+          "healthIns": 24103320,
           "hiType": "지역가입자",
-          "pensionTax": 2061072,
+          "pensionTax": 19090164,
           "sources": {
+            "IRP2 연금": {
+              "gross": 34086433,
+              "tax": 5919564
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 10925136,
+              "tax": 2324124
+            },
             "국민연금": {
               "gross": 62456834,
-              "tax": 2061072
+              "tax": 10846476
             }
           }
         },
         "096": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 18984204,
+          "excessAnnualTotal": 34785199,
+          "excessTriggeredYear": true,
+          "healthIns": 25241256,
           "hiType": "지역가입자",
-          "pensionTax": 2112600,
+          "pensionTax": 20054868,
           "sources": {
+            "IRP2 연금": {
+              "gross": 34892162,
+              "tax": 6211980
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 11252892,
+              "tax": 2445492
+            },
             "국민연금": {
               "gross": 64018254,
-              "tax": 2112600
+              "tax": 11397396
             }
           }
         },
         "097": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 20027784,
+          "excessAnnualTotal": 35606469,
+          "excessTriggeredYear": true,
+          "healthIns": 26442432,
           "hiType": "지역가입자",
-          "pensionTax": 2165412,
+          "pensionTax": 21113388,
           "sources": {
+            "IRP2 연금": {
+              "gross": 35716641,
+              "tax": 6535608
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 11590476,
+              "tax": 2570532
+            },
             "국민연금": {
               "gross": 65618711,
-              "tax": 2165412
+              "tax": 12007248
             }
           }
         },
         "098": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 21134676,
+          "excessAnnualTotal": 36446821,
+          "excessTriggeredYear": true,
+          "healthIns": 27710868,
           "hiType": "지역가입자",
-          "pensionTax": 2219556,
+          "pensionTax": 22198464,
           "sources": {
+            "IRP2 연금": {
+              "gross": 36560297,
+              "tax": 6866664
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 11938200,
+              "tax": 2699340
+            },
             "국민연금": {
               "gross": 67259179,
-              "tax": 2219556
+              "tax": 12632460
             }
           }
         },
         "099": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 22309032,
+          "excessAnnualTotal": 37306686,
+          "excessTriggeredYear": true,
+          "healthIns": 29050860,
           "hiType": "지역가입자",
-          "pensionTax": 2275044,
+          "pensionTax": 23310768,
           "sources": {
+            "IRP2 연금": {
+              "gross": 37423567,
+              "tax": 7205304
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 12296340,
+              "tax": 2832048
+            },
             "국민연금": {
               "gross": 68940658,
-              "tax": 2275044
+              "tax": 13273416
             }
           }
         }
@@ -1962,17 +1966,25 @@
         "연금저축_비과세원금": 90484538,
         "해외주식": 89716692
       },
-      "total100": 0
+      "total100": 7922940732
     },
     "excessmode-separate16_5": {
       "ages": {
         "100": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 23555328,
+          "excessAnnualTotal": 38186510,
+          "excessTriggeredYear": true,
+          "healthIns": 25291164,
           "hiType": "지역가입자",
-          "pensionTax": 2331912,
+          "pensionTax": 11621328,
           "sources": {
+            "IRP2 연금": {
+              "gross": 38306897,
+              "tax": 6320640
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 12665232,
+              "tax": 2968776
+            },
             "국민연금": {
               "gross": 70664175,
               "tax": 2331912
@@ -2132,7 +2144,7 @@
           }
         },
         "065": {
-          "excessAnnualTotal": 63432389,
+          "excessAnnualTotal": 44838123,
           "excessTriggeredYear": true,
           "healthIns": 0,
           "hiType": "피부양자",
@@ -2149,19 +2161,15 @@
           }
         },
         "066": {
-          "excessAnnualTotal": 59369239,
+          "excessAnnualTotal": 39659236,
           "excessTriggeredYear": true,
           "healthIns": 3495060,
           "hiType": "지역가입자",
-          "pensionTax": 15431148,
+          "pensionTax": 11058504,
           "sources": {
-            "IRP1 연금": {
-              "gross": 25433529,
-              "tax": 4196532
-            },
             "O(리얼티인컴) 배당": {
               "gross": 4636044,
-              "tax": 1023060
+              "tax": 846948
             },
             "국민연금": {
               "gross": 30520235,
@@ -2174,15 +2182,15 @@
           }
         },
         "067": {
-          "excessAnnualTotal": 26069367,
+          "excessAnnualTotal": 17620227,
           "excessTriggeredYear": true,
           "healthIns": 3705804,
           "hiType": "지역가입자",
-          "pensionTax": 6738300,
+          "pensionTax": 5351676,
           "sources": {
             "IRP1 연금": {
-              "gross": 26069367,
-              "tax": 4301448
+              "gross": 17665617,
+              "tax": 2914824
             },
             "O(리얼티인컴) 배당": {
               "gross": 4775124,
@@ -2195,15 +2203,15 @@
           }
         },
         "068": {
-          "excessAnnualTotal": 26721101,
+          "excessAnnualTotal": 18040212,
           "excessTriggeredYear": true,
           "healthIns": 3928452,
           "hiType": "지역가입자",
-          "pensionTax": 6910332,
+          "pensionTax": 5485704,
           "sources": {
             "IRP1 연금": {
-              "gross": 26721101,
-              "tax": 4408980
+              "gross": 18086963,
+              "tax": 2984352
             },
             "O(리얼티인컴) 배당": {
               "gross": 4918380,
@@ -2216,23 +2224,19 @@
           }
         },
         "069": {
-          "excessAnnualTotal": 55691228,
+          "excessAnnualTotal": 18470080,
           "excessTriggeredYear": true,
           "healthIns": 4163724,
           "hiType": "지역가입자",
-          "pensionTax": 11955096,
+          "pensionTax": 5623080,
           "sources": {
             "IRP1 연금": {
-              "gross": 27389129,
-              "tax": 4519212
-            },
-            "IRP2 연금": {
-              "gross": 28302100,
-              "tax": 4669848
+              "gross": 18518234,
+              "tax": 3055512
             },
             "O(리얼티인컴) 배당": {
               "gross": 5065932,
-              "tax": 958356
+              "tax": 759888
             },
             "국민연금": {
               "gross": 32866954,
@@ -2241,23 +2245,19 @@
           }
         },
         "070": {
-          "excessAnnualTotal": 57083509,
+          "excessAnnualTotal": 18910061,
           "excessTriggeredYear": true,
           "healthIns": 4412352,
           "hiType": "지역가입자",
-          "pensionTax": 11898816,
+          "pensionTax": 5393328,
           "sources": {
             "IRP1 연금": {
-              "gross": 28073857,
-              "tax": 4632192
-            },
-            "IRP2 연금": {
-              "gross": 29009652,
-              "tax": 4786596
+              "gross": 18959659,
+              "tax": 3128340
             },
             "O(리얼티인컴) 배당": {
               "gross": 5217912,
-              "tax": 997728
+              "tax": 782688
             },
             "국민연금": {
               "gross": 33688628,
@@ -2266,23 +2266,19 @@
           }
         },
         "071": {
-          "excessAnnualTotal": 58510597,
+          "excessAnnualTotal": 19360389,
           "excessTriggeredYear": true,
           "healthIns": 4675176,
           "hiType": "지역가입자",
-          "pensionTax": 12222612,
+          "pensionTax": 5528424,
           "sources": {
             "IRP1 연금": {
-              "gross": 28775703,
-              "tax": 4747992
-            },
-            "IRP2 연금": {
-              "gross": 29734893,
-              "tax": 4906260
+              "gross": 19411475,
+              "tax": 3202896
             },
             "O(리얼티인컴) 배당": {
               "gross": 5374440,
-              "tax": 1049004
+              "tax": 806172
             },
             "국민연금": {
               "gross": 34530844,
@@ -2291,23 +2287,19 @@
           }
         },
         "072": {
-          "excessAnnualTotal": 59973362,
+          "excessAnnualTotal": 19821302,
           "excessTriggeredYear": true,
           "healthIns": 4953024,
           "hiType": "지역가입자",
-          "pensionTax": 12561864,
+          "pensionTax": 5666880,
           "sources": {
             "IRP1 연금": {
-              "gross": 29495096,
-              "tax": 4866696
-            },
-            "IRP2 연금": {
-              "gross": 30478266,
-              "tax": 5028912
+              "gross": 19873920,
+              "tax": 3279192
             },
             "O(리얼티인컴) 배당": {
               "gross": 5535684,
-              "tax": 1108920
+              "tax": 830352
             },
             "국민연금": {
               "gross": 35394115,
@@ -2316,23 +2308,19 @@
           }
         },
         "073": {
-          "excessAnnualTotal": 61472696,
+          "excessAnnualTotal": 20293045,
           "excessTriggeredYear": true,
           "healthIns": 5246784,
           "hiType": "지역가입자",
-          "pensionTax": 12909888,
+          "pensionTax": 5808840,
           "sources": {
             "IRP1 연금": {
-              "gross": 30232473,
-              "tax": 4988364
-            },
-            "IRP2 연금": {
-              "gross": 31240222,
-              "tax": 5154636
+              "gross": 20347242,
+              "tax": 3357300
             },
             "O(리얼티인컴) 배당": {
               "gross": 5701752,
-              "tax": 1170612
+              "tax": 855264
             },
             "국민연금": {
               "gross": 36278968,
@@ -2341,23 +2329,19 @@
           }
         },
         "074": {
-          "excessAnnualTotal": 63009513,
+          "excessAnnualTotal": 20775867,
           "excessTriggeredYear": true,
           "healthIns": 5557452,
           "hiType": "지역가입자",
-          "pensionTax": 13266912,
+          "pensionTax": 5954328,
           "sources": {
             "IRP1 연금": {
-              "gross": 30988285,
-              "tax": 5113068
-            },
-            "IRP2 연금": {
-              "gross": 32021228,
-              "tax": 5283504
+              "gross": 20831690,
+              "tax": 3437232
             },
             "O(리얼티인컴) 배당": {
               "gross": 5872800,
-              "tax": 1234164
+              "tax": 880920
             },
             "국민연금": {
               "gross": 37185942,
@@ -2366,19 +2350,19 @@
           }
         },
         "075": {
-          "excessAnnualTotal": 64584751,
+          "excessAnnualTotal": 21270025,
           "excessTriggeredYear": true,
           "healthIns": 5886012,
           "hiType": "지역가입자",
-          "pensionTax": 13633176,
+          "pensionTax": 6115428,
           "sources": {
             "IRP2 연금": {
-              "gross": 64584751,
-              "tax": 10656480
+              "gross": 21327523,
+              "tax": 3519036
             },
             "O(리얼티인컴) 배당": {
               "gross": 6048984,
-              "tax": 1299612
+              "tax": 919308
             },
             "국민연금": {
               "gross": 38115591,
@@ -2387,19 +2371,19 @@
           }
         },
         "076": {
-          "excessAnnualTotal": 66199370,
+          "excessAnnualTotal": 21775780,
           "excessTriggeredYear": true,
           "healthIns": 6233580,
           "hiType": "지역가입자",
-          "pensionTax": 14008944,
+          "pensionTax": 6288384,
           "sources": {
             "IRP2 연금": {
-              "gross": 66199370,
-              "tax": 10922892
+              "gross": 21835003,
+              "tax": 3602772
             },
             "O(리얼티인컴) 배당": {
               "gross": 6230460,
-              "tax": 1367040
+              "tax": 966600
             },
             "국민연금": {
               "gross": 39068481,
@@ -2408,19 +2392,19 @@
           }
         },
         "077": {
-          "excessAnnualTotal": 67854354,
+          "excessAnnualTotal": 22293399,
           "excessTriggeredYear": true,
           "healthIns": 6601308,
           "hiType": "지역가입자",
-          "pensionTax": 14394444,
+          "pensionTax": 6465708,
           "sources": {
             "IRP2 연금": {
-              "gross": 67854354,
-              "tax": 11195964
+              "gross": 22354399,
+              "tax": 3688476
             },
             "O(리얼티인컴) 배당": {
               "gross": 6417372,
-              "tax": 1436496
+              "tax": 1015248
             },
             "국민연금": {
               "gross": 40045193,
@@ -2429,19 +2413,19 @@
           }
         },
         "078": {
-          "excessAnnualTotal": 69550713,
+          "excessAnnualTotal": 22823156,
           "excessTriggeredYear": true,
           "healthIns": 6990972,
           "hiType": "지역가입자",
-          "pensionTax": 14789940,
+          "pensionTax": 6647532,
           "sources": {
             "IRP2 연금": {
-              "gross": 69550713,
-              "tax": 11475864
+              "gross": 22885985,
+              "tax": 3776184
             },
             "O(리얼티인컴) 배당": {
               "gross": 6609888,
-              "tax": 1508040
+              "tax": 1065312
             },
             "국민연금": {
               "gross": 41046322,
@@ -2450,19 +2434,19 @@
           }
         },
         "079": {
-          "excessAnnualTotal": 71289481,
+          "excessAnnualTotal": 23365328,
           "excessTriggeredYear": true,
           "healthIns": 7415100,
           "hiType": "지역가입자",
-          "pensionTax": 15195696,
+          "pensionTax": 6833976,
           "sources": {
             "IRP2 연금": {
-              "gross": 71289481,
-              "tax": 11762760
+              "gross": 23430042,
+              "tax": 3865956
             },
             "O(리얼티인컴) 배당": {
               "gross": 6808188,
-              "tax": 1581744
+              "tax": 1116828
             },
             "국민연금": {
               "gross": 42072480,
@@ -2471,19 +2455,19 @@
           }
         },
         "080": {
-          "excessAnnualTotal": 73071718,
+          "excessAnnualTotal": 23920203,
           "excessTriggeredYear": true,
           "healthIns": 7863972,
           "hiType": "지역가입자",
-          "pensionTax": 15137616,
+          "pensionTax": 6550776,
           "sources": {
             "IRP2 연금": {
-              "gross": 73071718,
-              "tax": 12056832
+              "gross": 23986859,
+              "tax": 3957828
             },
             "O(리얼티인컴) 배당": {
               "gross": 7012428,
-              "tax": 1657680
+              "tax": 1169844
             },
             "국민연금": {
               "gross": 43124292,
@@ -2492,19 +2476,19 @@
           }
         },
         "081": {
-          "excessAnnualTotal": 74898511,
+          "excessAnnualTotal": 24488072,
           "excessTriggeredYear": true,
           "healthIns": 8339136,
           "hiType": "지역가입자",
-          "pensionTax": 15552852,
+          "pensionTax": 6734964,
           "sources": {
             "IRP2 연금": {
-              "gross": 74898511,
-              "tax": 12358260
+              "gross": 24556727,
+              "tax": 4051860
             },
             "O(리얼티인컴) 배당": {
               "gross": 7222800,
-              "tax": 1735908
+              "tax": 1224420
             },
             "국민연금": {
               "gross": 44202400,
@@ -2513,19 +2497,19 @@
           }
         },
         "082": {
-          "excessAnnualTotal": 76770973,
+          "excessAnnualTotal": 25069234,
           "excessTriggeredYear": true,
           "healthIns": 8842212,
           "hiType": "지역가입자",
-          "pensionTax": 15978876,
+          "pensionTax": 6923832,
           "sources": {
             "IRP2 연금": {
-              "gross": 76770973,
-              "tax": 12667212
+              "gross": 25139949,
+              "tax": 4148088
             },
             "O(리얼티인컴) 배당": {
               "gross": 7439484,
-              "tax": 1816512
+              "tax": 1280592
             },
             "국민연금": {
               "gross": 45307460,
@@ -2534,19 +2518,19 @@
           }
         },
         "083": {
-          "excessAnnualTotal": 78690248,
+          "excessAnnualTotal": 25663993,
           "excessTriggeredYear": true,
           "healthIns": 9374880,
           "hiType": "지역가입자",
-          "pensionTax": 16415976,
+          "pensionTax": 7117500,
           "sources": {
             "IRP2 연금": {
-              "gross": 78690248,
-              "tax": 12983892
+              "gross": 25736829,
+              "tax": 4246572
             },
             "O(리얼티인컴) 배당": {
               "gross": 7662672,
-              "tax": 1899564
+              "tax": 1338408
             },
             "국민연금": {
               "gross": 46440146,
@@ -2555,19 +2539,19 @@
           }
         },
         "084": {
-          "excessAnnualTotal": 80657504,
+          "excessAnnualTotal": 26272662,
           "excessTriggeredYear": true,
           "healthIns": 9938988,
           "hiType": "지역가입자",
-          "pensionTax": 16864464,
+          "pensionTax": 7316148,
           "sources": {
             "IRP2 연금": {
-              "gross": 80657504,
-              "tax": 13308492
+              "gross": 26347684,
+              "tax": 4347372
             },
             "O(리얼티인컴) 배당": {
               "gross": 7892556,
-              "tax": 1985136
+              "tax": 1397940
             },
             "국민연금": {
               "gross": 47601150,
@@ -2576,19 +2560,19 @@
           }
         },
         "085": {
-          "excessAnnualTotal": 20337808,
+          "excessAnnualTotal": 26895560,
           "excessTriggeredYear": true,
           "healthIns": 10536456,
           "hiType": "지역가입자",
-          "pensionTax": 17324616,
+          "pensionTax": 7519860,
           "sources": {
             "IRP2 연금": {
-              "gross": 82673942,
-              "tax": 13641204
+              "gross": 26972833,
+              "tax": 4450512
             },
             "O(리얼티인컴) 배당": {
               "gross": 8129328,
-              "tax": 2073300
+              "tax": 1459236
             },
             "국민연금": {
               "gross": 48791179,
@@ -2597,180 +2581,188 @@
           }
         },
         "086": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 27533013,
+          "excessTriggeredYear": true,
           "healthIns": 11169372,
           "hiType": "지역가입자",
-          "pensionTax": 11444928,
+          "pensionTax": 7728780,
           "sources": {
+            "IRP2 연금": {
+              "gross": 27612604,
+              "tax": 4556076
+            },
             "O(리얼티인컴) 배당": {
               "gross": 8373204,
-              "tax": 1255980
+              "tax": 1522344
             },
             "국민연금": {
               "gross": 50010958,
               "tax": 1650360
-            },
-            "해외주식 매도": {
-              "gross": 77623566,
-              "tax": 8538588
             }
           }
         },
         "087": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 28185355,
+          "excessTriggeredYear": true,
           "healthIns": 11839944,
           "hiType": "지역가입자",
-          "pensionTax": 11733420,
+          "pensionTax": 7943052,
           "sources": {
+            "IRP2 연금": {
+              "gross": 28267333,
+              "tax": 4664112
+            },
             "O(리얼티인컴) 배당": {
               "gross": 8624400,
-              "tax": 1293660
+              "tax": 1587324
             },
             "국민연금": {
               "gross": 51261232,
               "tax": 1691616
-            },
-            "해외주식 매도": {
-              "gross": 79528570,
-              "tax": 8748144
             }
           }
         },
         "088": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 28852925,
+          "excessTriggeredYear": true,
           "healthIns": 12492564,
           "hiType": "지역가입자",
-          "pensionTax": 12029196,
+          "pensionTax": 8162820,
           "sources": {
+            "IRP2 연금": {
+              "gross": 28937362,
+              "tax": 4774668
+            },
             "O(리얼티인컴) 배당": {
               "gross": 8883144,
-              "tax": 1332468
+              "tax": 1654236
             },
             "국민연금": {
               "gross": 52542763,
               "tax": 1733916
-            },
-            "해외주식 매도": {
-              "gross": 81480129,
-              "tax": 8962812
             }
           }
         },
         "089": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 29536073,
+          "excessTriggeredYear": true,
           "healthIns": 13151712,
           "hiType": "지역가입자",
-          "pensionTax": 12332436,
+          "pensionTax": 8388204,
           "sources": {
+            "IRP2 연금": {
+              "gross": 29623043,
+              "tax": 4887804
+            },
             "O(리얼티인컴) 배당": {
               "gross": 9149628,
-              "tax": 1372440
+              "tax": 1723140
             },
             "국민연금": {
               "gross": 53856332,
               "tax": 1777260
-            },
-            "해외주식 매도": {
-              "gross": 83479374,
-              "tax": 9182736
             }
           }
         },
         "090": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 30235154,
+          "excessTriggeredYear": true,
           "healthIns": 13849008,
           "hiType": "지역가입자",
-          "pensionTax": 12646296,
+          "pensionTax": 8619384,
           "sources": {
+            "IRP2 연금": {
+              "gross": 30324733,
+              "tax": 5003580
+            },
             "O(리얼티인컴) 배당": {
               "gross": 9424116,
-              "tax": 1416576
+              "tax": 1794108
             },
             "국민연금": {
               "gross": 55202740,
               "tax": 1821696
-            },
-            "해외주식 매도": {
-              "gross": 85527472,
-              "tax": 9408024
             }
           }
         },
         "091": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
+          "excessAnnualTotal": 30950532,
+          "excessTriggeredYear": true,
           "healthIns": 14586912,
           "hiType": "지역가입자",
-          "pensionTax": 12985284,
+          "pensionTax": 8862348,
           "sources": {
+            "IRP2 연금": {
+              "gross": 31042799,
+              "tax": 5122056
+            },
             "O(리얼티인컴) 배당": {
               "gross": 9706848,
-              "tax": 1479228
+              "tax": 1873056
             },
             "국민연금": {
               "gross": 56582809,
               "tax": 1867236
-            },
-            "해외주식 매도": {
-              "gross": 87625610,
-              "tax": 9638820
             }
           }
         },
         "092": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 15368040,
+          "excessAnnualTotal": 31682580,
+          "excessTriggeredYear": true,
+          "healthIns": 16738320,
           "hiType": "지역가입자",
-          "pensionTax": 13111116,
+          "pensionTax": 9138096,
           "sources": {
+            "IRP2 연금": {
+              "gross": 31777615,
+              "tax": 5243304
+            },
             "O(리얼티인컴) 배당": {
-              "gross": 6851916,
-              "tax": 1027788
+              "gross": 9998052,
+              "tax": 1980876
             },
             "국민연금": {
               "gross": 57997379,
               "tax": 1913916
-            },
-            "해외주식 매도": {
-              "gross": 92449208,
-              "tax": 10169412
             }
           }
         },
         "093": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 16195212,
+          "excessAnnualTotal": 32431677,
+          "excessTriggeredYear": true,
+          "healthIns": 17606616,
           "hiType": "지역가입자",
-          "pensionTax": 13139568,
+          "pensionTax": 9421056,
           "sources": {
+            "IRP2 연금": {
+              "gross": 32529564,
+              "tax": 5367372
+            },
             "O(리얼티인컴) 배당": {
-              "gross": 1725444,
-              "tax": 258816
+              "gross": 10297992,
+              "tax": 2091924
             },
             "국민연금": {
               "gross": 59447313,
               "tax": 1961760
-            },
-            "해외주식 매도": {
-              "gross": 99263542,
-              "tax": 10918992
             }
           }
         },
         "094": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 17071464,
+          "excessAnnualTotal": 33198214,
+          "excessTriggeredYear": true,
+          "healthIns": 18525204,
           "hiType": "지역가입자",
-          "pensionTax": 2010804,
+          "pensionTax": 9711456,
           "sources": {
+            "IRP2 연금": {
+              "gross": 33299036,
+              "tax": 5494344
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 10606932,
+              "tax": 2206308
+            },
             "국민연금": {
               "gross": 60933496,
               "tax": 2010804
@@ -2778,12 +2770,20 @@
           }
         },
         "095": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 17999964,
+          "excessAnnualTotal": 33982585,
+          "excessTriggeredYear": true,
+          "healthIns": 19497324,
           "hiType": "지역가입자",
-          "pensionTax": 2061072,
+          "pensionTax": 10009452,
           "sources": {
+            "IRP2 연금": {
+              "gross": 34086433,
+              "tax": 5624256
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 10925136,
+              "tax": 2324124
+            },
             "국민연금": {
               "gross": 62456834,
               "tax": 2061072
@@ -2791,12 +2791,20 @@
           }
         },
         "096": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 18984204,
+          "excessAnnualTotal": 34785199,
+          "excessTriggeredYear": true,
+          "healthIns": 20526480,
           "hiType": "지역가입자",
-          "pensionTax": 2112600,
+          "pensionTax": 10315296,
           "sources": {
+            "IRP2 연금": {
+              "gross": 34892162,
+              "tax": 5757204
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 11252892,
+              "tax": 2445492
+            },
             "국민연금": {
               "gross": 64018254,
               "tax": 2112600
@@ -2804,12 +2812,20 @@
           }
         },
         "097": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 20027784,
+          "excessAnnualTotal": 35606469,
+          "excessTriggeredYear": true,
+          "healthIns": 21616320,
           "hiType": "지역가입자",
-          "pensionTax": 2165412,
+          "pensionTax": 10629192,
           "sources": {
+            "IRP2 연금": {
+              "gross": 35716641,
+              "tax": 5893248
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 11590476,
+              "tax": 2570532
+            },
             "국민연금": {
               "gross": 65618711,
               "tax": 2165412
@@ -2817,12 +2833,20 @@
           }
         },
         "098": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 21134676,
+          "excessAnnualTotal": 36446821,
+          "excessTriggeredYear": true,
+          "healthIns": 22770864,
           "hiType": "지역가입자",
-          "pensionTax": 2219556,
+          "pensionTax": 10951344,
           "sources": {
+            "IRP2 연금": {
+              "gross": 36560297,
+              "tax": 6032448
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 11938200,
+              "tax": 2699340
+            },
             "국민연금": {
               "gross": 67259179,
               "tax": 2219556
@@ -2830,12 +2854,20 @@
           }
         },
         "099": {
-          "excessAnnualTotal": 0,
-          "excessTriggeredYear": false,
-          "healthIns": 22309032,
+          "excessAnnualTotal": 37306686,
+          "excessTriggeredYear": true,
+          "healthIns": 23994312,
           "hiType": "지역가입자",
-          "pensionTax": 2275044,
+          "pensionTax": 11281980,
           "sources": {
+            "IRP2 연금": {
+              "gross": 37423567,
+              "tax": 6174888
+            },
+            "O(리얼티인컴) 배당": {
+              "gross": 12296340,
+              "tax": 2832048
+            },
             "국민연금": {
               "gross": 68940658,
               "tax": 2275044
@@ -2854,7 +2886,7 @@
         "연금저축_비과세원금": 90484538,
         "해외주식": 89716692
       },
-      "total100": 0
+      "total100": 7922940732
     }
   }
 }
