@@ -238,6 +238,22 @@ const PensionSettings = (() => {
         </div>
       </div>
 
+      <!-- 고급 설정: 주택대출 상환 (PS-LOAN-001) -->
+      <div class="ps-card ps-advanced-card">
+        <button class="ps-advanced-toggle" id="ps-toggle-loan">
+          <span>주택대출 상환</span>
+          <span class="ps-toggle-arrow">▼</span>
+        </button>
+        <div class="ps-advanced-body" id="ps-body-loan">
+          <p class="ps-setting-note ps-note-info">대출 원금을 0원으로 두면 대출을 반영하지 않은 낙관 데이터가 됩니다. 대출 실행 후 실제 금액·금리·기간으로 수정하세요. 자립률 계산에는 포함되지 않고 상환액만 표시합니다.</p>
+          ${_row('대출 원금',       _wonInput('ps-loan-principal', p.loan.principal), '원 (0 = 대출 없음)')}
+          ${_row('금리',            _numInput('ps-loan-rate', _pct(p.loan.rate), 0.01, 0, 20), '%/년 (실제 금리 확정 시 수정)')}
+          ${_row('상환 기간',       _numInput('ps-loan-term', p.loan.termYears, 1, 1, 50), '년 (원리금균등)')}
+          ${_row('대출 실행월',     _textInput('ps-loan-start', p.loan.startYM, 'YYYY-MM'))}
+          ${_row('위로금 일시상환', _wonInput('ps-loan-prepay', p.loan.prepayAmount), '원 (퇴직월 일시상환, 상환 후 기간 유지)')}
+        </div>
+      </div>
+
       <!-- 고급 설정: 해외주식 매도 (부족분 충당) -->
       <div class="ps-card ps-advanced-card">
         <button class="ps-advanced-toggle" id="ps-toggle-overseas-sale">
@@ -362,6 +378,13 @@ const PensionSettings = (() => {
     _bindNullableNum('ps-realty-shares-gap', v => ({ selfReliance: { oSharesAtGap: v } }));
     _bindNullableNum('ps-realty-cash-age',   v => ({ realty: { cashUseStartAge: v == null ? null : Math.min(100, Math.max(50, Math.round(v))) } }));
 
+    // ── 주택대출 상환 (PS-LOAN-001) ──
+    _bindWon('ps-loan-principal', v => ({ loan: { principal: v } }));
+    _bindNum('ps-loan-rate',      v => ({ loan: { rate: Math.max(0, v) / 100 } }));
+    _bindNum('ps-loan-term',      v => ({ loan: { termYears: Math.max(1, Math.round(v)) } }));
+    _bindText('ps-loan-start',    v => ({ loan: { startYM: v } }));
+    _bindWon('ps-loan-prepay',    v => ({ loan: { prepayAmount: v } }));
+
     // ── 고정값 (퇴직/국민연금) ──
     _bindText('ps-retire-ym',    v => ({ retire: { ym: v } }));
     _bindWon('ps-retire-pay',    v => ({ retire: { severancePay: v } }));
@@ -372,6 +395,7 @@ const PensionSettings = (() => {
     _bindToggle('ps-toggle-tax',      'ps-body-tax');
     _bindToggle('ps-toggle-property', 'ps-body-property');
     _bindToggle('ps-toggle-realty',   'ps-body-realty');
+    _bindToggle('ps-toggle-loan',     'ps-body-loan');
     _bindToggle('ps-toggle-overseas-sale', 'ps-body-overseas-sale');
     _bindToggle('ps-toggle-init',     'ps-body-init');
 
@@ -458,6 +482,12 @@ const PensionSettings = (() => {
     _setVal('ps-realty-cash-age',   p.realty.cashUseStartAge);
     _updateRealtyAnnual();
 
+    _setVal('ps-loan-principal', psFormatWonInput(p.loan.principal));
+    _setVal('ps-loan-rate',      _pct(p.loan.rate));
+    _setVal('ps-loan-term',      p.loan.termYears);
+    _setVal('ps-loan-start',     p.loan.startYM);
+    _setVal('ps-loan-prepay',    psFormatWonInput(p.loan.prepayAmount));
+
     _setVal('ps-os-cost-ratio', (p.overseasSale.costBasisRatio * 100).toFixed(0));
     _setVal('ps-os-tax-rate',   _pct(p.overseasSale.capitalGainsTaxRate));
     _setVal('ps-os-exempt',     psFormatWonInput(p.overseasSale.annualExemption));
@@ -538,7 +568,7 @@ const PensionSettings = (() => {
   }
 
   // YYYY-MM 검증 대상 입력 (PS-PARAMS-PERSIST-001)
-  const _YM_IDS = ['ps-retire-ym', 'ps-natl-start', 'ps-isa-join', 'ps-isa-transfer-start', 'ps-voo-start'];
+  const _YM_IDS = ['ps-loan-start', 'ps-retire-ym', 'ps-natl-start', 'ps-isa-join', 'ps-isa-transfer-start', 'ps-voo-start'];
   const _YM_RE  = /^\d{4}-(0[1-9]|1[0-2])$/;
 
   function _setYmError(el, msg) {

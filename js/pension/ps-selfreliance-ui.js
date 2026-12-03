@@ -32,6 +32,17 @@ const PensionSelfRelianceUI = (() => {
     return (Math.round(n / 1000) / 10).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '만원';
   }
 
+  /** 선택 시점(ym)의 대출 상환 표시 (PS-LOAN-001). 자립률 분모에는 포함하지 않는다(별도 항목). */
+  function _loanText(ym) {
+    if (typeof PensionLoan === 'undefined' || typeof PensionState === 'undefined') return '<span class="ps-sr-dim">미반영</span>';
+    const params = PensionState.params;
+    if (!(Number(params?.loan?.principal) > 0)) return '<span class="ps-sr-dim">미반영 (대출 원금 0원)</span>';
+    const pay = PensionLoan.paymentAt(params, ym);
+    const bal = PensionLoan.balanceAt(params, ym);
+    if (pay <= 0 && bal <= 0) return '<span class="ps-sr-dim">0원 (상환 완료 또는 실행 전)</span>';
+    return `${_man(pay)}<span class="ps-sr-dim"> (잔액 ${(bal / 1e8).toFixed(2)}억)</span>`;
+  }
+
   function _sig(signal) { return SIGNAL[signal] || { icon: '', label: '', cls: '' }; }
 
   /** 소진 정보 → 표시 문자열 */
@@ -186,7 +197,7 @@ const PensionSelfRelianceUI = (() => {
     <div class="ps-sr-kv">
       <div class="ps-sr-kv-row"><span>월 세금</span><span>${_man(sel.tax)}</span></div>
       <div class="ps-sr-kv-row"><span>월 건보료</span><span>${_man(sel.healthInsurance)}</span></div>
-      <div class="ps-sr-kv-row"><span>대출 상환</span><span class="ps-sr-dim">미반영</span></div>
+      <div class="ps-sr-kv-row"><span>대출 상환</span><span>${_loanText(sel.ym)}</span></div>
     </div>`;
 
     return `
