@@ -125,7 +125,7 @@ const PensionSettings = (() => {
       ${_row('목표 월 인출액',       _wonInput('ps-wd-monthly',   p.withdrawal.monthlyTarget), '원/월')}
       ${_row('공백기(1단계) 목표 월 인출액', _wonInput('ps-wd-phase1', p.withdrawal.phase1Target, true), '원/월 (비우면 사용 안 함 — 단일 목표)')}
       ${_row('본 목표 시작 나이',    _numInput('ps-wd-phase2-age', p.withdrawal.phase2StartAge ?? 61, 1, 50, 90), '세 (1단계 사용 시 이 나이부터 목표 월 인출액 적용)')}
-      ${_row('IRP 목표 월 인출액',   _wonInput('ps-wd-irp-monthly', p.withdrawal.irp2MonthlyTarget), '원/월')}
+      ${_row('IRP 목표 월 인출액',   _wonInput('ps-wd-irp-monthly', p.withdrawal.irp2MonthlyTarget), '원/월 (사용 안 함 — 국민연금 개시 후 IRP는 부족분까지만 인출)')}
       ${_row('1,500만원 초과 처리방식', _selectInput('ps-wd-excess-mode', [
         { value: 'cap15m',            label: 'cap15m (현행 하드캡)' },
         { value: 'separate16_5',      label: 'separate16_5 (16.5% 분리과세)' },
