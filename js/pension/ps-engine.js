@@ -719,20 +719,36 @@ const PensionEngine = (() => {
       }
     }
 
-    // 7-2. IRP (국민연금 개시 후에만, §9-2) — IRP1 우선 소진 → 부족분 IRP2(70세 이후만)
-    // P5-2: 계좌별 연금수령연차가 irpUnlockYear(§9-9와 동일 기준, 기본 11년차)를 넘으면
-    // 그 계좌는 고정 목표(IRP_MONTHLY_TARGET) 대신 생활비 부족분(pensionGap)까지 인출 시도.
-    // IRP1/IRP2는 연차 기산일이 서로 달라(IRP1=국민연금 개시, IRP2=퇴직 이듬해) 해제 시점도 다르므로
-    // 계좌별로 독립 판단한다.
-    const IRP_MONTHLY_TARGET = (params.withdrawal?.irp2MonthlyTarget ?? 1500000) * inflationMultiplier;  // 파라미터화 (§13), 기본값은 기존 하드코딩과 동일, 물가연동 적용(§6)
-    const irpUnlockYear = params.withdrawal?.irpUnlockYear ?? 11;
-    const pensionGap = Math.max(0, _monthlyTargetAt(ym, params, inflationMultiplier) - (withdrawal.taxFree + withdrawal.taxed));
+    // 7-2. IRP (국민연금 개시 후에만, §9-2) — IRP1 우선 → 부족분 IRP2 (PS-IRPGAP-001, 2026-12-03 확정)
+    // 국민연금 개시 후 IRP는 고정 목표가 아니라 "부족분까지만" 인출한다 (로직 문서 §9-2-A).
+    //   부족분(irpGap) = 목표 월 인출액(물가 반영) − (연금저축 인출액 + 국민연금(세전) + O 배당 현금(세후, 현금 사용 중일 때만))
+    // 종전에는 irp2MonthlyTarget(150만원×물가) 고정 목표를 쓰고 11년차(irpUnlockYear) 이후에만 부족분 방식이었으나
+    // 두 파라미터는 더 이상 인출 계산에 쓰이지 않는다(설정값은 하위호환용으로 유지).
+    // IRP1·IRP2 각 계좌의 연금수령한도(§9-9)는 그대로 적용. IRP2는 IRP1이 채우고 남은 부족분만 인출.
     if (_ymLte(npStartYM, ym)) {
       const yr = _year(ym);
 
+      // O 배당 현금 추정: §7-5 현금 구간 조건과 동일(재투자 중단 상태 또는 현금 사용 시작월 도달)을 이 시점 상태로 판정.
+      // §7-5가 이 블록 뒤에 실행되므로 이번 달에 IRP 소진으로 전환되는 경우는 다음 달부터 반영(1개월 지연).
+      let oCashEst = 0;
+      {
+        const cashAge = params.realty?.cashUseStartAge;
+        const oCashNow = wd.oCashUse || !wd.oDripActive ||
+          (cashAge != null && isFinite(cashAge) && _ymLte(_ymMax(psAgeToYM(cashAge), withdrawStartYM), ym));
+        if (oCashNow) {
+          const rl = bal.realty || { shares: 0, monthlyDivPerShare: 0 };
+          const wh = params.realty?.withholdingRate || 0.15;
+          oCashEst = rl.shares * rl.monthlyDivPerShare * (1 - wh) * realtyFxRate;
+        }
+      }
+      const npGross = (params.nationalPension?.monthly || 0) * inflationMultiplier;
+      const irpGap = Math.max(
+        0,
+        _monthlyTargetAt(ym, params, inflationMultiplier) - (withdrawal.taxFree + withdrawal.taxed + npGross + oCashEst)
+      );
+
       const irp1ReceiptYear = yr - _year(npStartYM) + 1;
-      const target1 = irp1ReceiptYear > irpUnlockYear ? pensionGap : IRP_MONTHLY_TARGET;
-      let need = target1;
+      let need = irpGap;
 
       if (yr !== wd.irp1LimitYear) {
         wd.irp1LimitAmt      = _receiptLimit(bal.IRP1, irp1ReceiptYear);
@@ -749,8 +765,7 @@ const PensionEngine = (() => {
 
       if (_ymLte(irp2StartYM, ym)) {
         const irp2ReceiptYear = yr - _year(irp2ReceiptStartYM) + 1;
-        const target2 = irp2ReceiptYear > irpUnlockYear ? pensionGap : IRP_MONTHLY_TARGET;
-        need = Math.max(0, target2 - irp1Draw);
+        need = Math.max(0, irpGap - irp1Draw);
 
         if (need > 0) {
           if (yr !== wd.irp2LimitYear) {
