@@ -1035,6 +1035,34 @@
   overflow: hidden;
 }
 
+.ps-table-toggle-summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+  user-select: none;
+}
+
+.ps-table-toggle-summary::-webkit-details-marker { display: none; }
+
+.ps-table-toggle-summary::before {
+  content: '▶';
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 11px;
+  transition: transform .15s;
+}
+
+.ps-table-toggle[open] > .ps-table-toggle-summary::before { transform: rotate(90deg); }
+.ps-table-toggle[open] > .ps-table-toggle-summary { margin-bottom: 12px; }
+
+.ps-table-toggle-hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text3);
+}
+
 .ps-table-scope-note {
   font-size: 12px;
   color: var(--text3);
