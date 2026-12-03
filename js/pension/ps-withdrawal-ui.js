@@ -246,11 +246,21 @@ const PensionWithdrawalUI = (() => {
     if (!slider) return;
 
     // 슬라이더 이벤트
+    // 나이는 자립률 카드와 공유 (PensionAgeSync, PS-AGE-SYNC-001): 어느 쪽을 바꿔도 양쪽 갱신
     slider.addEventListener('input', () => {
       const age = parseInt(slider.value, 10);
       _syncSliderDisplay(age);
       _render(age);
+      if (typeof PensionAgeSync !== 'undefined') PensionAgeSync.set(age);
     });
+    if (typeof PensionAgeSync !== 'undefined') {
+      PensionAgeSync.subscribe((age) => {
+        slider.value = age;
+        _syncSliderDisplay(age);
+        _render(age);
+      });
+      slider.value = PensionAgeSync.get();
+    }
 
     // PensionState 구독 — 적립 계산 완료 시 인출 결과도 자동 갱신
     if (typeof PensionState !== 'undefined') {

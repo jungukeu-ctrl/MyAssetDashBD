@@ -17,8 +17,7 @@ const PensionSelfRelianceUI = (() => {
     red:    { icon: '🔴', label: '최소선 미달', cls: 'ps-sr-red'    }
   };
 
-  // 사용자가 고른 나이 (null = 인출 시작 나이 기본값)
-  let _selectedAge = null;
+  // 선택 나이는 인출 시뮬레이터와 공유 (PensionAgeSync, PS-AGE-SYNC-001)
   let _bound = false;
 
   // ─── 포맷 ───────────────────────────────────────────────────────────────────
@@ -221,7 +220,7 @@ const PensionSelfRelianceUI = (() => {
         <input type="range" id="ps-sr-age" class="ps-slider ps-sr-age-slider"
                min="${PensionSelfReliance.AGE_MIN}" max="${PensionSelfReliance.AGE_MAX}" step="1" value="61">
         <span id="ps-sr-age-label" class="ps-sr-age-label">61세</span>
-        <button type="button" id="ps-sr-age-reset" class="ps-sr-age-reset" title="인출 시작 나이로 되돌리기">↺ 시작 나이</button>
+        <button type="button" id="ps-sr-age-reset" class="ps-sr-age-reset" title="초기 나이로 되돌리기 (연금 인출 시뮬레이터와 함께 변경)">↺ 초기 나이</button>
       </div>
       <div id="ps-sr-body"></div>
     </div>`;
@@ -233,8 +232,7 @@ const PensionSelfRelianceUI = (() => {
     _bound = true;
     el.addEventListener('input', (e) => {
       if (e.target && e.target.id === 'ps-sr-age') {
-        _selectedAge = parseInt(e.target.value, 10);
-        render();
+        PensionAgeSync.set(parseInt(e.target.value, 10));
       }
     });
     // 칩/초기화 버튼은 click 대신 pointerup으로 처리한다. 설정 입력란에서 값을 바꾼 직후 칩을 누르면
@@ -244,13 +242,11 @@ const PensionSelfRelianceUI = (() => {
     const activate = (target) => {
       const chip = target && target.closest ? target.closest('.ps-sr-chip') : null;
       if (chip && chip.dataset.age) {
-        _selectedAge = parseInt(chip.dataset.age, 10);
-        render();
+        PensionAgeSync.set(parseInt(chip.dataset.age, 10));
         return;
       }
       if (target && target.id === 'ps-sr-age-reset') {
-        _selectedAge = null;
-        render();
+        PensionAgeSync.reset();
       }
     };
     el.addEventListener('pointerup', (e) => {
@@ -272,7 +268,7 @@ const PensionSelfRelianceUI = (() => {
     if (!bodyEl) return;
 
     try {
-      const out = PensionSelfReliance.compute(PensionState.params, PensionState.actual, PensionState.result, _selectedAge);
+      const out = PensionSelfReliance.compute(PensionState.params, PensionState.actual, PensionState.result, PensionAgeSync.get());
       if (!out.base) {
         bodyEl.innerHTML = `<div class="ps-sr-empty">${out.error || '계산 결과가 없습니다.'}</div>`;
         return;
@@ -295,6 +291,7 @@ const PensionSelfRelianceUI = (() => {
     if (typeof PensionState !== 'undefined') {
       PensionState.subscribe(() => render());   // 설정 변경·실적 갱신 시 자동 갱신 (_bindListeners 미사용)
     }
+    PensionAgeSync.subscribe(() => render());   // 인출 시뮬레이터에서 나이를 바꾸면 카드도 갱신
     render();
   }
 
