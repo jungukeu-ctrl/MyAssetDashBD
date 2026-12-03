@@ -198,6 +198,9 @@ const PensionTable = (() => {
     return months[0] || '2026-01';
   }
 
+  // 월별 테이블 접힘 상태 (render()가 innerHTML을 재생성하므로 모듈 변수로 유지, 기본 접힘)
+  let _monthTableOpen = false;
+
   function render(result) {
     const container = document.getElementById('pension-table');
     if (!container) return;
@@ -260,7 +263,8 @@ const PensionTable = (() => {
         ${_renderRiaCard(contributions)}
       </div>
 
-      <div class="ps-card ps-table-card">
+      <details class="ps-card ps-table-card ps-table-toggle" id="pension-month-table-toggle"${_monthTableOpen ? ' open' : ''}>
+        <summary class="ps-table-toggle-summary">월별 계획 vs 실적 테이블 <span class="ps-table-toggle-hint">(펼치기/접기)</span></summary>
         <p class="ps-table-scope-note">포함 계좌: 연금저축 · IRP1 · IRP2 · 해외주식 · RIA · ISA (평가금 기준, 전체 8개 계좌 중 6개)</p>
         <div class="ps-table-wrap">
           <table class="ps-month-table">
@@ -280,8 +284,12 @@ const PensionTable = (() => {
             <tbody>${_renderRows(result, contributions)}</tbody>
           </table>
         </div>
-      </div>
+      </details>
     `;
+
+    document.getElementById('pension-month-table-toggle')?.addEventListener('toggle', e => {
+      _monthTableOpen = e.target.open;
+    });
 
     _bind(result);
   }
