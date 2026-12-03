@@ -158,6 +158,20 @@ const PensionWithdrawalUI = (() => {
       </div>`;
     }
 
+    // 대출 상환 참고 표시 (PS-LOAN-001) — 실수령 합계에 넣지 않는 별도 항목
+    let loanHtml = '';
+    if (typeof PensionLoan !== 'undefined' && Number(_p.loan?.principal) > 0) {
+      const _pay = PensionLoan.paymentAt(_p, targetYM);
+      const _bal = PensionLoan.balanceAt(_p, targetYM);
+      const _body = (_pay <= 0 && _bal <= 0)
+        ? '이 시점에는 상환할 대출이 없습니다(상환 완료 또는 실행 전)'
+        : `월 상환 <strong>${_fmtM(_pay)}</strong> · 잔액 ${(_bal / 1e8).toFixed(2)}억 — 위 실수령에서 차감하지 않은 참고 항목`;
+      loanHtml = `<div class="ps-wd-oref">
+        <span class="ps-wd-badge ps-wd-badge-ok">주택대출</span>
+        <span class="ps-wd-oref-text">${_body}</span>
+      </div>`;
+    }
+
     // 최종 실수령 색상 (30만 이상이면 정상)
     const finalClass = netAfterHI >= 3000000 ? 'ps-wd-final-good' : netAfterHI >= 1000000 ? 'ps-wd-final-warn' : 'ps-wd-final-low';
 
@@ -189,6 +203,8 @@ const PensionWithdrawalUI = (() => {
   ${oRefHtml}
 
   ${hiHtml}
+
+  ${loanHtml}
 
   <div class="ps-wd-final ${finalClass}">
     <span class="ps-wd-final-label">건보료 차감 후 실수령</span>
