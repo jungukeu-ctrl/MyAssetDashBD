@@ -133,6 +133,14 @@ const PensionSettings = (() => {
         { value: 'cap15m_thenExpand', label: 'cap15m_thenExpand (기본, IRP 소진 후 조건부 확장)' }
       ], p.withdrawal.excessMode), '§13 문턱효과 — cap15m/cap15m_thenExpand는 지금과 동일, thenExpand는 IRP1·IRP2 소진 후에만 연금저축을 종합과세로 확장 인출')}
       ${_row('IRP2 실제수령개시 나이', _numInput('ps-wd-irp2-start-age', p.irp2.withdrawalStartAge, 1, 55, 90), '세 (§9-4, 연차 시작과는 별개 개념)')}
+      ${_row('구개인연금(삼성생명) 지급형태', _selectInput('ps-oldpension-type', [
+        { value: 'none',    label: '반영 안 함 (기본)' },
+        { value: 'fixed5',  label: '확정 5년 · 월 113.7만' },
+        { value: 'fixed10', label: '확정 10년 · 월 63.7만' },
+        { value: 'fixed15', label: '확정 15년 · 월 47.4만' },
+        { value: 'fixed20', label: '확정 20년 · 월 39.5만' },
+        { value: 'life10',  label: '종신(10년 보증) · 월 38.1만' }
+      ], p.oldPension?.payoutType || 'none'), `${p.oldPension?.startYM || '2029-07'} 개시 · 비과세 · 1,500만원·건보 소득 제외 · 월액은 삼성생명 앱 예시(공시이율 5%, 명목 고정)`)}
     </div>`;
   }
 
@@ -345,6 +353,7 @@ const PensionSettings = (() => {
     _bindNum('ps-wd-phase2-age',   v => ({ withdrawal: { phase2StartAge: v } }));
     _bindWon('ps-wd-irp-monthly',  v => ({ withdrawal: { irp2MonthlyTarget: v } }));
     _bindSelect('ps-wd-excess-mode', v => ({ withdrawal: { excessMode: v } }));
+    _bindSelect('ps-oldpension-type', v => ({ oldPension: { payoutType: v } }));
     _bindNum('ps-wd-irp2-start-age', v => ({ irp2: { withdrawalStartAge: v } }));
 
     // ── 세율 & 건보료 ──
@@ -459,6 +468,7 @@ const PensionSettings = (() => {
     _setVal('ps-wd-phase2-age',   p.withdrawal.phase2StartAge ?? 61);
     _setVal('ps-wd-irp-monthly',  psFormatWonInput(p.withdrawal.irp2MonthlyTarget));
     _setVal('ps-wd-excess-mode',  p.withdrawal.excessMode);
+    _setVal('ps-oldpension-type', p.oldPension?.payoutType || 'none');
     _setVal('ps-wd-irp2-start-age', p.irp2.withdrawalStartAge);
 
     _setVal('ps-tax-deduct',     _pct(p.tax.deductRate));

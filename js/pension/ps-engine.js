@@ -666,6 +666,10 @@ const PensionEngine = (() => {
     // IRP2 연금수령연차는 실제 인출개시(70세)와 별개로 퇴직 이듬해 1월부터 카운트 (§9-4)
     const irp2ReceiptStartYM = params.retire?.ym ? _toYM(_year(params.retire.ym) + 1, 1) : irp2StartYM;
 
+    // 7-0. 삼성생명 (구)개인연금 (OLDPEN-001) — 계좌 잔액 미차감 외부 소득, 비과세. payoutType 'none'이면 0.
+    const oldPensionMonthly = _oldPensionAt(ym, params);
+    withdrawal.oldPension = oldPensionMonthly;
+
     // 7-1. 연금저축 (비과세원금 우선 → 과세분, §9-9 계좌 자체 한도 병행 적용)
     if (_ymLte(withdrawStartYM, ym)) {
       const yr = _year(ym);
@@ -742,7 +746,7 @@ const PensionEngine = (() => {
       const npGross = (params.nationalPension?.monthly || 0) * inflationMultiplier;
       const irpGap = Math.max(
         0,
-        _monthlyTargetAt(ym, params, inflationMultiplier) - (withdrawal.taxFree + withdrawal.taxed + npGross + oCashEst)
+        _monthlyTargetAt(ym, params, inflationMultiplier) - (withdrawal.taxFree + withdrawal.taxed + npGross + oCashEst + oldPensionMonthly)
       );
 
       const irp1ReceiptYear = yr - _year(npStartYM) + 1;
@@ -1123,6 +1127,21 @@ const PensionEngine = (() => {
     if (receiptYear >= 11) return Infinity;
     if (receiptYear < 1)   return 0;
     return (balance / (11 - receiptYear)) * 1.2;
+  }
+
+  /** 삼성생명 (구)개인연금 해당 월 수령액 (OLDPEN-001). 확정 N년형은 개시월부터 N×12개월, 종신형은 계속. */
+  function _oldPensionAt(ym, params) {
+    const op = params.oldPension;
+    const type = op?.payoutType;
+    if (!op || !type || type === 'none' || !op.startYM || _ymLt(ym, op.startYM)) return 0;
+    const monthly = op.monthlyByType?.[type] || 0;
+    const m = /^fixed(\d+)$/.exec(type);
+    if (m) {
+      const { y: sy, m: sm } = _parseYM(op.startYM);
+      const { y, m: mm } = _parseYM(ym);
+      if ((y - sy) * 12 + (mm - sm) >= parseInt(m[1], 10) * 12) return 0;
+    }
+    return monthly;
   }
 
   /** 연금저축 남은 납입 한도 */
