@@ -99,6 +99,9 @@
       // 3. 차트 초기화 (state.result 준비된 후)
       _renderCharts(PensionState.result);
 
+      // 3-1. 설정 변경 시 차트·설정 입력창·테이블 자동 갱신 리스너 등록 (BIND-LISTENERS-001)
+      _bindListeners();
+
       // 4. 월별 계획 vs 실적 테이블 초기화
       if (typeof PensionTable !== 'undefined') {
         PensionTable.render(PensionState.result);
@@ -132,7 +135,7 @@
       }).catch(() => { /* Firebase 실패는 무시 — local 데이터로 유지 */ });
 
       // 7. 설정 overrides 원격 갱신 (last-write-wins, PS-PARAMS-PERSIST-001)
-      //    _bindListeners()는 호출되지 않으므로 원격 적용 시에만 입력창·차트·테이블을 직접 갱신
+      //    update({})가 _bindListeners 구독으로 입력창·차트·테이블을 갱신. refreshViews()는 기존대로 유지(중복 갱신, 무해)
       if (typeof PensionParamsStore !== 'undefined') {
         PensionParamsStore.loadRemote().then((applied) => {
           if (!applied) return;
