@@ -80,7 +80,8 @@ const PS_DEFAULT_PARAMS = {
     priceKRW:      836000       // VOO 1주당 가격 (원) = 현재 주가($605.67) × 당일환율(1,380)
   },
   pension: {
-    baseMonthly: 1000000        // 연금저축 기본 납입 (VOO 분배 외, VOO 소진 후 사용)
+    baseMonthly: 1000000,       // 연금저축 기본 납입 (VOO 분배 외, VOO 소진 후 사용)
+    leaveBaseMonthly: null      // LEAVE-004: 휴직 시작~퇴직월 기본 납입 (원/월). null이면 baseMonthly 그대로. leave.startYM이 없으면 미사용
   },
   isa: {
     joinYM:              '2026-03',
