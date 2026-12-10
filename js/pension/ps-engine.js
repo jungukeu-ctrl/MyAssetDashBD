@@ -79,6 +79,95 @@ const PensionEngine = (() => {
     return (params.voo?.priceKRW || 0) * Math.pow(1 + psAnnualToMonthly(params.rates?.VOO || 0), Math.max(0, steps));
   }
 
+  // ─── LEAVE-001: DC 자동 계산 · 국민연금 급여산식 ─────────────────────────────
+
+  function _monthsBetween(a, b) {  // b - a (개월)
+    const pa = _parseYM(a), pb = _parseYM(b);
+    return (pb.y - pa.y) * 12 + (pb.m - pa.m);
+  }
+  function _addMonths(ym, n) {
+    const { y, m } = _parseYM(ym);
+    const t = y * 12 + (m - 1) + n;
+    return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`;
+  }
+
+  /**
+   * 퇴직월 DC 평가액. 전환월 원금에서 시작해 매월 수익률 복리 + 월 적립(연 적립/12).
+   * 적립액은 raiseStartYear부터 매년 raiseRate 인상, 휴직 시작월~퇴직월은 leaveRatio만 적립.
+   * 퇴직월이 전환월 이전이면 원금 그대로.
+   */
+  function dcBalanceAtRetire(params) {
+    const dc = params.dc || {};
+    const retireYM = params.retire?.ym;
+    if (!retireYM || !dc.convertYM) return 0;
+    const annualRate = dc.rate != null ? dc.rate : (params.rates?.IRP2 || 0);
+    const mr = psAnnualToMonthly(annualRate);
+    const leaveYM = params.leave?.startYM || null;
+    let bal = dc.principal || 0;
+    const n = _monthsBetween(dc.convertYM, retireYM);
+    for (let i = 1; i <= n; i++) {
+      const ym = _addMonths(dc.convertYM, i);
+      const yr = _year(ym);
+      const raiseYears = Math.max(0, yr - (dc.raiseStartYear || yr) + 1);
+      let contrib = (dc.annualContribution || 0) / 12 * Math.pow(1 + (dc.raiseRate || 0), dc.raiseStartYear ? raiseYears : 0);
+      if (leaveYM && _ymLte(leaveYM, ym)) contrib *= (dc.leaveRatio ?? 1);
+      bal = bal * (1 + mr) + contrib;
+    }
+    return bal;
+  }
+
+  /** 기간별 소득대체 계수 (2007년 이전 1.8, 2008~2025 1.5에서 매년 0.015 감소, 2026년~ 1.29(43%)) */
+  function _npCoef(year) {
+    if (year <= 2007) return 1.8;
+    if (year <= 2025) return 1.5 - 0.015 * (year - 2008);
+    return 1.29;
+  }
+
+  /**
+   * 국민연금 급여산식 근사(현재가치 월액). 공단 예상액(anchorEndYM까지 납부)에 맞춰 과거 소득 합(재평가)을 역산한 뒤,
+   * 실제 납부 종료월(min(퇴직월, anchorEndYM))과 휴직 구간(leaveRatio)을 반영해 다시 계산.
+   * 월액 = 평균계수 × (A + B) × (1 + 0.05 × (가입월수 − 240) / 12) ÷ 12   (부양가족연금·연기·조기 미반영)
+   */
+  function npFormulaMonthly(params) {
+    const f = params.nationalPension?.formula;
+    if (!f) return params.nationalPension?.monthly || 0;
+    const histMonths = _monthsBetween(f.histStartYM, f.histEndYM) + 1;
+    let histCoefSum = 0;
+    for (let i = 0; i < histMonths; i++) histCoefSum += _npCoef(_year(_addMonths(f.histStartYM, i)));
+    const leaveYM = params.leave?.startYM || null;
+    const pensionFor = (histIncomeSum, endYM, useLeave) => {
+      let P = histMonths, inc = histIncomeSum, coefSum = histCoefSum;
+      const n = _monthsBetween(f.histEndYM, endYM);
+      for (let i = 1; i <= n; i++) {
+        const ym = _addMonths(f.histEndYM, i);
+        const r = (useLeave && leaveYM && _ymLte(leaveYM, ym)) ? (f.leaveRatio ?? 1) : 1;
+        P += 1; inc += f.currentIncome * r; coefSum += _npCoef(_year(ym));
+      }
+      const B = inc / P, coef = coefSum / P, extra = Math.max(0, P - 240);
+      return coef * (f.aValue + B) * (1 + 0.05 * extra / 12) / 12;
+    };
+    // 과거 소득 합 역산 (이분법) — anchorEndYM까지 휴직 없이 납부 가정 = 공단 예상액
+    let lo = 0, hi = histMonths * 50000000;
+    for (let it = 0; it < 80; it++) {
+      const mid = (lo + hi) / 2;
+      if (pensionFor(mid, f.anchorEndYM, false) < f.anchorMonthly) lo = mid; else hi = mid;
+    }
+    const retireYM = params.retire?.ym || f.anchorEndYM;
+    const endYM = _ymLt(retireYM, f.anchorEndYM) ? retireYM : f.anchorEndYM;
+    return pensionFor(lo, endYM, true);
+  }
+
+  /** 엔진이 실제로 쓸 값으로 파라미터를 해석 (manual 모드면 원본 그대로 반환 → 기존 결과 불변) */
+  function resolveParams(params) {
+    const dcMode = params.retire?.severanceMode === 'dc';
+    const npMode = params.nationalPension?.calcMode === 'formula';
+    if (!dcMode && !npMode) return params;
+    const p = JSON.parse(JSON.stringify(params));
+    if (dcMode) p.retire.severancePay = Math.round(dcBalanceAtRetire(params));
+    if (npMode) p.nationalPension.monthly = Math.round(npFormulaMonthly(params));
+    return p;
+  }
+
   /** 연도 추출 */
   function _year(ym) { return parseInt(ym.slice(0, 4)); }
 
@@ -208,6 +297,7 @@ const PensionEngine = (() => {
    * @returns {object} result 구조 (PENSION_SIM.md 명세)
    */
   function run(params, actualData) {
+    params = resolveParams(params);   // LEAVE-001: DC·국민연금 자동 계산 (manual이면 그대로)
     const ad = actualData || {};
     const init = ad.initialBalances || {};
     const monthlyActual = ad.monthlyActual || {};
@@ -1167,6 +1257,6 @@ const PensionEngine = (() => {
 
   // ─── 공개 API ────────────────────────────────────────────────────────────────
 
-  return { run, calcISATransfer, calcRiaAdjustedDeduction, calcRiaCapitalGainsTax };
+  return { run, calcISATransfer, calcRiaAdjustedDeduction, calcRiaCapitalGainsTax, resolveParams, dcBalanceAtRetire, npFormulaMonthly };
 
 })();
