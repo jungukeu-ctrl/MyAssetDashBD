@@ -106,7 +106,7 @@ const PS_DEFAULT_PARAMS = {
     annualContribution: 15000000,    // 연 적립액 (원, 전환 해 기준)
     raiseStartYear:     2028,        // 이 해부터 매년 적립액 인상
     raiseRate:          0.05,
-    leaveRatio:         0.6,         // 휴직 중 적립 비율
+    leaveRatio:         0.5,         // 휴직 중 적립 비율 — 잠정 50%(휴직 급여 50% 기준, 2026-12-10 종전 0.6). 회사 DC 규약 확인 후 확정 (Notion HISTORY 🔔)
     rate:               null         // DC 수익률(연). null이면 rates.IRP2 사용
   },
   // ── 주택대출 상환 (PS-LOAN-001, Notion HISTORY 2026-12-03) ───────────────────
