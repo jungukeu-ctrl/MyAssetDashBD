@@ -614,29 +614,27 @@ const PensionEngine = (() => {
       }
     }
 
-    // 5. VOO 시작 전 또는 소진 후: 연금저축 기본 납입 (100만/월) — 퇴직(§9-1) 전까지만
+    // 5. 연금저축 기본 납입 (급여, 100만/월) — 퇴직(§9-1) 전까지 VOO 매도 기간에도 계속 (CALC-BASE-001, 2026-12-10)
+    //    VOO 분배(§4)가 먼저 연금저축 25만을 채우므로 정상 매도월 합계 125만 × 12 = 1,500만(연금저축 한도)이고,
+    //    IRP1 25만 × 12 = 300만과 합쳐 연 1,800만원 상한을 넘지 않음. 한도는 _pensionRoom()으로 계속 캡.
     if (_ymLte(ym, params.retire?.ym || '9999-12')) {
-      if (vooExhausted || !vooStartYM || _ymLt(ym, vooStartYM || '9999-12')) {
-        if (!vooStartYM || _ymLt(ym, vooStartYM)) {
-          // VOO 시작 전: 연금저축 기본 납입
-          const base = params.pension.baseMonthly || 0;
-          const addBase = Math.min(base, _pensionRoom(yearlyPension));
-          bal.연금저축  += addBase;
-          yearlyPension += addBase;
-        } else if (vooExhausted) {
-          // VOO 소진 후
-          const base = params.pension.baseMonthly || 0;
-          const addBase = Math.min(base, _pensionRoom(yearlyPension));
-          bal.연금저축  += addBase;
-          yearlyPension += addBase;
-        }
-      }
+      const base = params.pension.baseMonthly || 0;
+      const addBase = Math.min(base, _pensionRoom(yearlyPension));
+      bal.연금저축  += addBase;
+      yearlyPension += addBase;
     }
 
     // 6. ISA → 연금저축 이전 (§9-3, 1회성) — ISA 만기 시점, "비과세원금" 버킷으로 분리 추적
     const maturityYM = params.isaConversion?.maturityYM;
     if (!wd.isaConverted && maturityYM && _ymLte(maturityYM, ym)) {
-      bal.연금저축_비과세원금 += bal.ISA;
+      // §9-3-A (CALC-ISA-001): 추가 세액공제 받는 몫(전환액 10%, 최대 300만원)은 과세분(연금저축)으로,
+      // 나머지만 비과세원금 버킷으로. 전환 입금은 연 납입한도(yearlyPension)와 별개라 한도에 넣지 않음.
+      const isaAmt      = Math.max(0, bal.ISA);
+      const creditRate  = params.isaConversion?.creditRate ?? 0.10;
+      const creditCap   = params.isaConversion?.creditCap  ?? 3000000;
+      const taxedPart   = Math.min(isaAmt * creditRate, creditCap);
+      bal.연금저축          += taxedPart;
+      bal.연금저축_비과세원금 += bal.ISA - taxedPart;
       bal.ISA = 0;
       wd.isaConverted = true;
       // ISA 만기 시점에도 RIA 잔액이 남아있으면 자동 재가입/가속 이체 없이 경고만 기록 (ps-withdrawal.js에서 표시)

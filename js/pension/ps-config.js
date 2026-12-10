@@ -128,7 +128,11 @@ const PS_DEFAULT_PARAMS = {
     retireAge: 60                // 정년 = 피부양자 자연해제 시점
   },
   isaConversion: {
-    maturityYM: '2029-03'        // ISA 만기 (고정, isa.joinYM + 3년과 동기화)
+    maturityYM: '2029-03',       // ISA 만기 (고정, isa.joinYM + 3년과 동기화)
+    // 전환금 중 추가 세액공제 받는 몫 = min(전환액 × creditRate, creditCap) → 과세분(연금저축)으로,
+    // 나머지는 비과세원금 버킷으로 (로직 문서 §9-3-A, CALC-ISA-001, 2026-12-10)
+    creditRate: 0.10,
+    creditCap:  3000000
   },
   tax: {
     deductRate:             0.132,    // 세액공제율 (연금저축+IRP 합산)

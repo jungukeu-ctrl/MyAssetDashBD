@@ -108,15 +108,18 @@ const PensionWithdrawal = (() => {
     // privatePensionAnnual에 실값을 전달함 — cap15m/separate16_5는 항상 0 전달(§6 유지, 회귀 없음)
     const privatePensionNet = privatePensionAnnual || 0;
 
-    // 국민연금: 연금소득공제 후 산입
-    const npDeducted = _pensionIncomeDeduction(npAnnual);
-    const npNet = Math.max(0, npAnnual - npDeducted);
+    // 국민연금 (CALC-HI-001, 2026-12-10): 건보는 연금소득공제를 적용하지 않음
+    //  - 피부양자 판정: 수령액 전액 (시행령 제41조①5호)
+    //  - 지역보험료 소득분: 수령액의 50% (시행규칙 제44조②2호·③ 준용)
+    const npJudge   = npAnnual || 0;
+    const npPremium = (npAnnual || 0) * 0.5;
 
     // 금융소득: 1,000만 초과 시 전액 산입 (2022.09 개편)
     const finLimit = hi.financialIncomeLimit || 10000000;
     const finNet   = oDripAnnual > finLimit ? oDripAnnual : 0;
 
-    const totalIncome = privatePensionNet + npNet + finNet;
+    const totalIncome   = privatePensionNet + npJudge + finNet;   // 피부양자 판정용
+    const premiumIncome = privatePensionNet + npPremium + finNet; // 지역보험료 소득분용
 
     // ② 재산 기준 계산
     const projPublicPrice = prop.publicPrice * Math.pow(1 + prop.annualRaise, Math.max(0, yearsAhead));
@@ -141,7 +144,7 @@ const PensionWithdrawal = (() => {
     const cappedRate = Math.min(baseRate, hi.cap || 0.12);
 
     // 소득분: 연 소득 → 월 환산 후 요율 적용
-    const incomeMonthly = Math.round((totalIncome / 12) * cappedRate);
+    const incomeMonthly = Math.round((premiumIncome / 12) * cappedRate);
 
     // 재산분: (fairBase - 기본공제) / 10,000 점 × 점수당 금액 (간략화)
     const propDeduction  = hi.propertyDeduction  || 100000000;
@@ -158,7 +161,7 @@ const PensionWithdrawal = (() => {
     return {
       type: '지역가입자',
       monthly: totalMonthly,
-      breakdown: { totalIncome, incomeMonthly, propertyMonthly, ltcMonthly, fairBase: Math.round(fairBase) },
+      breakdown: { totalIncome, premiumIncome, incomeMonthly, propertyMonthly, ltcMonthly, fairBase: Math.round(fairBase) },
       spouseRetireYM
     };
   }
