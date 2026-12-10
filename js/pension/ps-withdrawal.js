@@ -279,6 +279,17 @@ const PensionWithdrawal = (() => {
       npAnnual = wd.nationalPension * 12;
     }
 
+    // 삼성생명 (구)개인연금 (OLDPEN-001) — 비과세, 1,500만원 판정·건보 소득 제외 (privatePensionAnnual/npAnnual 미가산)
+    if ((wd.oldPension || 0) > 0) {
+      sources.push({
+        name: '구개인연금(삼성생명)',
+        monthly: wd.oldPension,
+        tax: 0,
+        net: wd.oldPension,
+        note: '(구)개인연금저축 · 5년 이상 분할 수령 비과세 · 1,500만원·건보 소득 제외'
+      });
+    }
+
     if (wd.irp1 > 0) {
       const tax = Math.round(wd.irp1 * rate);
       sources.push({

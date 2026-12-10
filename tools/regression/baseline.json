@@ -19,8 +19,8 @@
       }
     },
     "lastRecord": {
-      "at": "2026-12-10T09:21:53.875Z",
-      "reason": "CALC-HI-001·CALC-ISA-001·CALC-BASE-001 계산 정정(건보 판정/보험료 분리, ISA 전환금 과세분 분리, VOO 기간 기본납입 유지) — 사용자 승인 2026-12-10"
+      "at": "2026-12-10T09:55:46.484Z",
+      "reason": "VOO-SELL-001 VOO 매도 3주 간격·주가 기준 정정(OLDPEN-001·LEAVE-001/002는 기본값 불변) — 사용자 승인 2026-12-10"
     },
     "rounding": "모든 금액은 Math.round 로 정수 원 단위 저장·비교 (연령별 값은 생일월 스냅샷의 월값×12 연 환산 후 반올림)",
     "scenarioDescriptions": {
@@ -161,7 +161,7 @@
           }
         },
         "062": {
-          "excessAnnualTotal": 12500000,
+          "excessAnnualTotal": 2500000,
           "excessTriggeredYear": false,
           "healthIns": 0,
           "hiType": "피부양자",
@@ -172,7 +172,7 @@
               "tax": 617856
             },
             "연금저축 (비과세원금)": {
-              "gross": 23713934,
+              "gross": 46851094,
               "tax": 0
             }
           }
@@ -685,7 +685,7 @@
           "hiType": "지역가입자",
           "pensionTax": 3838248,
           "sources": {
-            "IRP1 연금": {
+            "IRP2 연금": {
               "gross": 11347684,
               "tax": 374472
             },
@@ -710,7 +710,7 @@
           "hiType": "지역가입자",
           "pensionTax": 3959448,
           "sources": {
-            "IRP1 연금": {
+            "IRP2 연금": {
               "gross": 11972833,
               "tax": 395100
             },
@@ -735,7 +735,7 @@
           "hiType": "지역가입자",
           "pensionTax": 4083924,
           "sources": {
-            "IRP1 연금": {
+            "IRP2 연금": {
               "gross": 12612604,
               "tax": 416220
             },
@@ -760,7 +760,7 @@
           "hiType": "지역가입자",
           "pensionTax": 4211760,
           "sources": {
-            "IRP1 연금": {
+            "IRP2 연금": {
               "gross": 13267333,
               "tax": 437820
             },
@@ -785,7 +785,7 @@
           "hiType": "지역가입자",
           "pensionTax": 4343088,
           "sources": {
-            "IRP1 연금": {
+            "IRP2 연금": {
               "gross": 13937362,
               "tax": 459936
             },
@@ -810,7 +810,7 @@
           "hiType": "지역가입자",
           "pensionTax": 4477956,
           "sources": {
-            "IRP1 연금": {
+            "IRP2 연금": {
               "gross": 14623043,
               "tax": 482556
             },
@@ -835,7 +835,7 @@
           "hiType": "지역가입자",
           "pensionTax": 4616520,
           "sources": {
-            "IRP1 연금": {
+            "IRP2 연금": {
               "gross": 15324733,
               "tax": 505716
             },
@@ -860,7 +860,7 @@
           "hiType": "지역가입자",
           "pensionTax": 4764708,
           "sources": {
-            "IRP1 연금": {
+            "IRP2 연금": {
               "gross": 16042799,
               "tax": 529416
             },
@@ -1081,16 +1081,16 @@
       },
       "dependentLossAge": 66,
       "retireBalances": {
-        "IRP1": 24342314,
+        "IRP1": 18468057,
         "IRP2": 216208102,
         "ISA": 0,
         "RIA": 0,
         "VOO": 0,
-        "연금저축": 145371975,
-        "연금저축_비과세원금": 86911745,
-        "해외주식": 89716692
+        "연금저축": 139566360,
+        "연금저축_비과세원금": 105478798,
+        "해외주식": 83160524
       },
-      "total100": 14527506307
+      "total100": 13764686708
     },
     "excessmode-comprehensive": {
       "ages": {
@@ -1217,10 +1217,10 @@
           }
         },
         "062": {
-          "excessAnnualTotal": 39042579,
-          "excessTriggeredYear": true,
-          "healthIns": 4529616,
-          "hiType": "지역가입자",
+          "excessAnnualTotal": 7808516,
+          "excessTriggeredYear": false,
+          "healthIns": 0,
+          "hiType": "피부양자",
           "pensionTax": 617856,
           "sources": {
             "O(리얼티인컴) 배당": {
@@ -1228,7 +1228,7 @@
               "tax": 617856
             },
             "연금저축 (비과세원금)": {
-              "gross": 23713934,
+              "gross": 46851094,
               "tax": 0
             }
           }
@@ -1327,11 +1327,11 @@
           }
         },
         "068": {
-          "excessAnnualTotal": 35424340,
+          "excessAnnualTotal": 54332906,
           "excessTriggeredYear": true,
-          "healthIns": 6722880,
+          "healthIns": 8644416,
           "hiType": "지역가입자",
-          "pensionTax": 12576432,
+          "pensionTax": 15017268,
           "sources": {
             "O(리얼티인컴) 배당": {
               "gross": 4918380,
@@ -1339,32 +1339,32 @@
             },
             "국민연금": {
               "gross": 32065321,
-              "tax": 4326048
+              "tax": 5231928
             },
             "연금저축 (과세)": {
               "gross": 54332906,
-              "tax": 7330248
+              "tax": 8865204
             }
           }
         },
         "069": {
-          "excessAnnualTotal": 18470080,
+          "excessAnnualTotal": 25240379,
           "excessTriggeredYear": true,
-          "healthIns": 5218224,
+          "healthIns": 5916552,
           "hiType": "지역가입자",
-          "pensionTax": 6364752,
+          "pensionTax": 11194920,
           "sources": {
-            "IRP1 연금": {
-              "gross": 18518234,
-              "tax": 2019888
-            },
             "O(리얼티인컴) 배당": {
               "gross": 5065932,
-              "tax": 759888
+              "tax": 958356
             },
             "국민연금": {
               "gross": 32866954,
-              "tax": 3584976
+              "tax": 3799140
+            },
+            "연금저축 (과세)": {
+              "gross": 55691228,
+              "tax": 6437424
             }
           }
         },
@@ -1999,18 +1999,18 @@
           }
         }
       },
-      "dependentLossAge": 62,
+      "dependentLossAge": 63,
       "retireBalances": {
-        "IRP1": 24342314,
+        "IRP1": 18468057,
         "IRP2": 216208102,
         "ISA": 0,
         "RIA": 0,
         "VOO": 0,
-        "연금저축": 145371975,
-        "연금저축_비과세원금": 86911745,
-        "해외주식": 89716692
+        "연금저축": 139566360,
+        "연금저축_비과세원금": 105478798,
+        "해외주식": 83160524
       },
-      "total100": 8555397624
+      "total100": 8049293130
     },
     "excessmode-separate16_5": {
       "ages": {
@@ -2137,8 +2137,8 @@
           }
         },
         "062": {
-          "excessAnnualTotal": 39042579,
-          "excessTriggeredYear": true,
+          "excessAnnualTotal": 7808516,
+          "excessTriggeredYear": false,
           "healthIns": 0,
           "hiType": "피부양자",
           "pensionTax": 617856,
@@ -2148,7 +2148,7 @@
               "tax": 617856
             },
             "연금저축 (비과세원금)": {
-              "gross": 23713934,
+              "gross": 46851094,
               "tax": 0
             }
           }
@@ -2247,7 +2247,7 @@
           }
         },
         "068": {
-          "excessAnnualTotal": 35424340,
+          "excessAnnualTotal": 54332906,
           "excessTriggeredYear": true,
           "healthIns": 3122976,
           "hiType": "지역가입자",
@@ -2268,23 +2268,23 @@
           }
         },
         "069": {
-          "excessAnnualTotal": 18470080,
+          "excessAnnualTotal": 25240379,
           "excessTriggeredYear": true,
           "healthIns": 3313104,
           "hiType": "지역가입자",
-          "pensionTax": 5623080,
+          "pensionTax": 11955084,
           "sources": {
-            "IRP1 연금": {
-              "gross": 18518234,
-              "tax": 3055512
-            },
             "O(리얼티인컴) 배당": {
               "gross": 5065932,
-              "tax": 759888
+              "tax": 958356
             },
             "국민연금": {
               "gross": 32866954,
               "tax": 1807680
+            },
+            "연금저축 (과세)": {
+              "gross": 55691228,
+              "tax": 9189048
             }
           }
         },
@@ -2921,16 +2921,16 @@
       },
       "dependentLossAge": 66,
       "retireBalances": {
-        "IRP1": 24342314,
+        "IRP1": 18468057,
         "IRP2": 216208102,
         "ISA": 0,
         "RIA": 0,
         "VOO": 0,
-        "연금저축": 145371975,
-        "연금저축_비과세원금": 86911745,
-        "해외주식": 89716692
+        "연금저축": 139566360,
+        "연금저축_비과세원금": 105478798,
+        "해외주식": 83160524
       },
-      "total100": 8555397624
+      "total100": 8049293130
     }
   }
 }

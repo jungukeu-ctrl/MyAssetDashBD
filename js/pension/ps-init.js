@@ -109,6 +109,11 @@
         PensionSelfRelianceUI.init();
       }
 
+      // 4-2. 현재안 · 2027 휴직안 비교 카드 (LEAVE-002, PensionState 구독으로 자동 갱신)
+      if (typeof PensionLeaveCompare !== 'undefined') {
+        PensionLeaveCompare.init();
+      }
+
       // 5. 인출 시뮬레이터 초기화
       if (typeof PensionWithdrawalUI !== 'undefined') {
         PensionWithdrawalUI.init();

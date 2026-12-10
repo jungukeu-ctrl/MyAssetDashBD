@@ -115,6 +115,16 @@ const PensionSettings = (() => {
     </select>`;
   }
 
+  /** LEAVE-001: 현재 설정 기준 DC 자동 계산값·국민연금 산식값 안내 문구 */
+  function _derivedNoteText(p) {
+    if (typeof PensionEngine === 'undefined' || !PensionEngine.dcBalanceAtRetire) return '';
+    const dc = PensionEngine.dcBalanceAtRetire(p);
+    const np = PensionEngine.npFormulaMonthly(p);
+    const dcOn = p.retire.severanceMode === 'dc', npOn = p.nationalPension.calcMode === 'formula';
+    return `DC 자동 계산 시 퇴직금 ${_fmtWon(dc)}${dcOn ? ' (적용 중)' : ''} · 공단 산식 국민연금 월 ${_fmtWon(np)}${npOn ? ' (적용 중)' : ''}` +
+      ` — 휴직 ${p.leave?.startYM || '없음'}, 퇴직 ${p.retire.ym} 기준 추정(DC 원금 1.7억·연 적립 1,500만, 공단 예상 190.5만원 보정)`;
+  }
+
   // ─── 사적연금 인출 설정 카드 (인출 시뮬레이터 옆 사이드바에 별도 렌더) ────
 
   function _renderWithdrawalCard(p) {
@@ -133,6 +143,14 @@ const PensionSettings = (() => {
         { value: 'cap15m_thenExpand', label: 'cap15m_thenExpand (기본, IRP 소진 후 조건부 확장)' }
       ], p.withdrawal.excessMode), '§13 문턱효과 — cap15m/cap15m_thenExpand는 지금과 동일, thenExpand는 IRP1·IRP2 소진 후에만 연금저축을 종합과세로 확장 인출')}
       ${_row('IRP2 실제수령개시 나이', _numInput('ps-wd-irp2-start-age', p.irp2.withdrawalStartAge, 1, 55, 90), '세 (§9-4, 연차 시작과는 별개 개념)')}
+      ${_row('구개인연금(삼성생명) 지급형태', _selectInput('ps-oldpension-type', [
+        { value: 'none',    label: '반영 안 함 (기본)' },
+        { value: 'fixed5',  label: '확정 5년 · 월 113.7만' },
+        { value: 'fixed10', label: '확정 10년 · 월 63.7만' },
+        { value: 'fixed15', label: '확정 15년 · 월 47.4만' },
+        { value: 'fixed20', label: '확정 20년 · 월 39.5만' },
+        { value: 'life10',  label: '종신(10년 보증) · 월 38.1만' }
+      ], p.oldPension?.payoutType || 'none'), `${p.oldPension?.startYM || '2029-07'} 개시 · 비과세 · 1,500만원·건보 소득 제외 · 월액은 삼성생명 앱 예시(공시이율 5%, 명목 고정)`)}
     </div>`;
   }
 
@@ -282,10 +300,20 @@ const PensionSettings = (() => {
           ${_row('RIA 잔액',         _readOnly('ps-init-ria',     _fmtWon(ib.RIA      || 0)))}
           ${_row('해외주식 잔액',    _readOnly('ps-init-overseas', _fmtWon(ib.해외주식 || 0)))}
           <div class="ps-divider"></div>
+          ${_row('휴직 시작',   _textInput('ps-leave-start',   p.leave?.startYM || '',   'YYYY-MM (비우면 미사용)'), 'DC 적립·국민연금 기준소득이 휴직~퇴직 구간에 줄어듦 (LEAVE-001)')}
           ${_row('퇴직 시점',   _textInput('ps-retire-ym',     p.retire.ym,              'YYYY-MM'))}
-          ${_row('퇴직금',      _wonInput('ps-retire-pay',     p.retire.severancePay), '원')}
+          ${_row('퇴직금 방식', _selectInput('ps-retire-mode', [
+            { value: 'manual', label: '직접 입력 (기본)' },
+            { value: 'dc',     label: 'DC 자동 계산' }
+          ], p.retire.severanceMode || 'manual'))}
+          ${_row('퇴직금',      _wonInput('ps-retire-pay',     p.retire.severancePay), '원 (직접 입력일 때 사용)')}
           ${_row('국민연금 시작', _textInput('ps-natl-start',  p.nationalPension.startYM, 'YYYY-MM'))}
-          ${_row('국민연금 월액', _wonInput('ps-natl-monthly', p.nationalPension.monthly), '원/월')}
+          ${_row('국민연금 월액 방식', _selectInput('ps-natl-mode', [
+            { value: 'manual',  label: '직접 입력 (기본)' },
+            { value: 'formula', label: '공단 산식 (휴직·퇴직 반영)' }
+          ], p.nationalPension.calcMode || 'manual'))}
+          ${_row('국민연금 월액', _wonInput('ps-natl-monthly', p.nationalPension.monthly), '원/월, 현재가치 (직접 입력일 때 사용)')}
+          <p class="ps-setting-note" id="ps-derived-note">${_derivedNoteText(p)}</p>
         </div>
       </div>
 
@@ -345,6 +373,7 @@ const PensionSettings = (() => {
     _bindNum('ps-wd-phase2-age',   v => ({ withdrawal: { phase2StartAge: v } }));
     _bindWon('ps-wd-irp-monthly',  v => ({ withdrawal: { irp2MonthlyTarget: v } }));
     _bindSelect('ps-wd-excess-mode', v => ({ withdrawal: { excessMode: v } }));
+    _bindSelect('ps-oldpension-type', v => ({ oldPension: { payoutType: v } }));
     _bindNum('ps-wd-irp2-start-age', v => ({ irp2: { withdrawalStartAge: v } }));
 
     // ── 세율 & 건보료 ──
@@ -387,6 +416,20 @@ const PensionSettings = (() => {
 
     // ── 고정값 (퇴직/국민연금) ──
     _bindText('ps-retire-ym',    v => ({ retire: { ym: v } }));
+    _bindSelect('ps-retire-mode', v => ({ retire: { severanceMode: v } }));
+    _bindSelect('ps-natl-mode',   v => ({ nationalPension: { calcMode: v } }));
+    // 휴직 시작: 비우면 null(미사용) — _bindText는 빈 값을 무시하므로 별도 바인딩
+    (() => {
+      const el = document.getElementById('ps-leave-start');
+      if (!el) return;
+      el.addEventListener('change', () => {
+        const v = el.value.trim();
+        if (v === '') { _setYmError(el, null); _commit({ leave: { startYM: null } }); return; }
+        if (!_YM_RE.test(v)) { syncFromState(); _setYmError(el, 'YYYY-MM 형식이어야 합니다 (예: 2027-05)'); return; }
+        _setYmError(el, null);
+        _commit({ leave: { startYM: v } });
+      });
+    })();
     _bindWon('ps-retire-pay',    v => ({ retire: { severancePay: v } }));
     _bindText('ps-natl-start',   v => ({ nationalPension: { startYM: v } }));
     _bindWon('ps-natl-monthly',  v => ({ nationalPension: { monthly: v } }));
@@ -459,6 +502,7 @@ const PensionSettings = (() => {
     _setVal('ps-wd-phase2-age',   p.withdrawal.phase2StartAge ?? 61);
     _setVal('ps-wd-irp-monthly',  psFormatWonInput(p.withdrawal.irp2MonthlyTarget));
     _setVal('ps-wd-excess-mode',  p.withdrawal.excessMode);
+    _setVal('ps-oldpension-type', p.oldPension?.payoutType || 'none');
     _setVal('ps-wd-irp2-start-age', p.irp2.withdrawalStartAge);
 
     _setVal('ps-tax-deduct',     _pct(p.tax.deductRate));
@@ -493,6 +537,10 @@ const PensionSettings = (() => {
     _setVal('ps-os-exempt',     psFormatWonInput(p.overseasSale.annualExemption));
 
     _setVal('ps-retire-ym',      p.retire.ym);
+    _setVal('ps-leave-start',    p.leave?.startYM || '');
+    _setVal('ps-retire-mode',    p.retire.severanceMode || 'manual');
+    _setVal('ps-natl-mode',      p.nationalPension.calcMode || 'manual');
+    { const n = document.getElementById('ps-derived-note'); if (n) n.textContent = _derivedNoteText(p); }
     _setVal('ps-retire-pay',     psFormatWonInput(p.retire.severancePay));
     _setVal('ps-natl-start',     p.nationalPension.startYM);
     _setVal('ps-natl-monthly',   psFormatWonInput(p.nationalPension.monthly));
@@ -513,6 +561,7 @@ const PensionSettings = (() => {
   /** state 갱신 + 영속화 (PS-PARAMS-PERSIST-001) */
   function _commit(patch) {
     PensionState.update(patch);
+    { const n = document.getElementById('ps-derived-note'); if (n) n.textContent = _derivedNoteText(PensionState.params); }
     if (typeof PensionParamsStore !== 'undefined') {
       PensionParamsStore.record(patch).catch(e => console.warn('[PensionSettings] 저장 실패:', e));
     }

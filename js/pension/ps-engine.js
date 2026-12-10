@@ -54,19 +54,118 @@ const PensionEngine = (() => {
   /** 'YYYY-MM' 문자열 중 더 늦은 값 */
   function _ymMax(a, b) { return a > b ? a : b; }
 
-  /** 해당 월이 VOO 매도 월인지 판단
-   * intervalWeeks 주마다 1주 매도 → 한 달(약 4.33주) 안에 몇 번 매도?
-   * 간소화: startYM 부터 몇 번째 달인지 계산, intervalWeeks 기준 매도 월 여부
+  /**
+   * VOO-SELL-001 (2026-12-10): intervalWeeks 주마다 1주 매도 — startYM 첫 주를 0주차로 보고
+   * 이번 달(경과 k개월, 한 달 = 52/12주)에 들어가는 매도 횟수를 센다.
+   *   count(k) = ceil((k+1)·W/iw) − ceil(k·W/iw), W = 52/12
+   * 예) 3주 간격: 2, 1, 2, 1, 2, 1, 2, 2, ... → 24개월 35회(월 평균 약 1.44주).
+   * (종전 _isVooSellMonth는 3/4.33을 반올림해 매달 1회로 근사했음)
    */
-  function _isVooSellMonth(ym, startYM, intervalWeeks) {
+  function _vooSellCount(ym, startYM, intervalWeeks) {
     const { y: sy, m: sm } = _parseYM(startYM);
     const { y, m } = _parseYM(ym);
-    const monthsElapsed = (y - sy) * 12 + (m - sm);
-    if (monthsElapsed < 0) return false;
-    // intervalWeeks 주 = intervalWeeks/4.33 개월마다 매도
-    // 정수 기준: monthsElapsed % round(intervalWeeks/4.33) === 0
-    const intervalMonths = Math.round(intervalWeeks / 4.33);
-    return monthsElapsed % intervalMonths === 0;
+    const k = (y - sy) * 12 + (m - sm);
+    if (k < 0) return 0;
+    const per = (52 / 12) / Math.max(1, intervalWeeks || 1);
+    const eps = 1e-9;
+    return Math.ceil((k + 1) * per - eps) - Math.ceil(k * per - eps);
+  }
+
+  /** VOO 1주 원화 가격: 시작 가격(priceKRW, PS_START_YM 직전 스냅샷)에 VOO 수익률을 월 복리로 반영 */
+  function _vooPriceAt(ym, params) {
+    const { y: sy, m: sm } = _parseYM(PS_START_YM);
+    const { y, m } = _parseYM(ym);
+    const steps = (y - sy) * 12 + (m - sm) + 1;   // bal.VOO 성장과 같은 횟수(시작월 포함)
+    return (params.voo?.priceKRW || 0) * Math.pow(1 + psAnnualToMonthly(params.rates?.VOO || 0), Math.max(0, steps));
+  }
+
+  // ─── LEAVE-001: DC 자동 계산 · 국민연금 급여산식 ─────────────────────────────
+
+  function _monthsBetween(a, b) {  // b - a (개월)
+    const pa = _parseYM(a), pb = _parseYM(b);
+    return (pb.y - pa.y) * 12 + (pb.m - pa.m);
+  }
+  function _addMonths(ym, n) {
+    const { y, m } = _parseYM(ym);
+    const t = y * 12 + (m - 1) + n;
+    return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`;
+  }
+
+  /**
+   * 퇴직월 DC 평가액. 전환월 원금에서 시작해 매월 수익률 복리 + 월 적립(연 적립/12).
+   * 적립액은 raiseStartYear부터 매년 raiseRate 인상, 휴직 시작월~퇴직월은 leaveRatio만 적립.
+   * 퇴직월이 전환월 이전이면 원금 그대로.
+   */
+  function dcBalanceAtRetire(params) {
+    const dc = params.dc || {};
+    const retireYM = params.retire?.ym;
+    if (!retireYM || !dc.convertYM) return 0;
+    const annualRate = dc.rate != null ? dc.rate : (params.rates?.IRP2 || 0);
+    const mr = psAnnualToMonthly(annualRate);
+    const leaveYM = params.leave?.startYM || null;
+    let bal = dc.principal || 0;
+    const n = _monthsBetween(dc.convertYM, retireYM);
+    for (let i = 1; i <= n; i++) {
+      const ym = _addMonths(dc.convertYM, i);
+      const yr = _year(ym);
+      const raiseYears = Math.max(0, yr - (dc.raiseStartYear || yr) + 1);
+      let contrib = (dc.annualContribution || 0) / 12 * Math.pow(1 + (dc.raiseRate || 0), dc.raiseStartYear ? raiseYears : 0);
+      if (leaveYM && _ymLte(leaveYM, ym)) contrib *= (dc.leaveRatio ?? 1);
+      bal = bal * (1 + mr) + contrib;
+    }
+    return bal;
+  }
+
+  /** 기간별 소득대체 계수 (2007년 이전 1.8, 2008~2025 1.5에서 매년 0.015 감소, 2026년~ 1.29(43%)) */
+  function _npCoef(year) {
+    if (year <= 2007) return 1.8;
+    if (year <= 2025) return 1.5 - 0.015 * (year - 2008);
+    return 1.29;
+  }
+
+  /**
+   * 국민연금 급여산식 근사(현재가치 월액). 공단 예상액(anchorEndYM까지 납부)에 맞춰 과거 소득 합(재평가)을 역산한 뒤,
+   * 실제 납부 종료월(min(퇴직월, anchorEndYM))과 휴직 구간(leaveRatio)을 반영해 다시 계산.
+   * 월액 = 평균계수 × (A + B) × (1 + 0.05 × (가입월수 − 240) / 12) ÷ 12   (부양가족연금·연기·조기 미반영)
+   */
+  function npFormulaMonthly(params) {
+    const f = params.nationalPension?.formula;
+    if (!f) return params.nationalPension?.monthly || 0;
+    const histMonths = _monthsBetween(f.histStartYM, f.histEndYM) + 1;
+    let histCoefSum = 0;
+    for (let i = 0; i < histMonths; i++) histCoefSum += _npCoef(_year(_addMonths(f.histStartYM, i)));
+    const leaveYM = params.leave?.startYM || null;
+    const pensionFor = (histIncomeSum, endYM, useLeave) => {
+      let P = histMonths, inc = histIncomeSum, coefSum = histCoefSum;
+      const n = _monthsBetween(f.histEndYM, endYM);
+      for (let i = 1; i <= n; i++) {
+        const ym = _addMonths(f.histEndYM, i);
+        const r = (useLeave && leaveYM && _ymLte(leaveYM, ym)) ? (f.leaveRatio ?? 1) : 1;
+        P += 1; inc += f.currentIncome * r; coefSum += _npCoef(_year(ym));
+      }
+      const B = inc / P, coef = coefSum / P, extra = Math.max(0, P - 240);
+      return coef * (f.aValue + B) * (1 + 0.05 * extra / 12) / 12;
+    };
+    // 과거 소득 합 역산 (이분법) — anchorEndYM까지 휴직 없이 납부 가정 = 공단 예상액
+    let lo = 0, hi = histMonths * 50000000;
+    for (let it = 0; it < 80; it++) {
+      const mid = (lo + hi) / 2;
+      if (pensionFor(mid, f.anchorEndYM, false) < f.anchorMonthly) lo = mid; else hi = mid;
+    }
+    const retireYM = params.retire?.ym || f.anchorEndYM;
+    const endYM = _ymLt(retireYM, f.anchorEndYM) ? retireYM : f.anchorEndYM;
+    return pensionFor(lo, endYM, true);
+  }
+
+  /** 엔진이 실제로 쓸 값으로 파라미터를 해석 (manual 모드면 원본 그대로 반환 → 기존 결과 불변) */
+  function resolveParams(params) {
+    const dcMode = params.retire?.severanceMode === 'dc';
+    const npMode = params.nationalPension?.calcMode === 'formula';
+    if (!dcMode && !npMode) return params;
+    const p = JSON.parse(JSON.stringify(params));
+    if (dcMode) p.retire.severancePay = Math.round(dcBalanceAtRetire(params));
+    if (npMode) p.nationalPension.monthly = Math.round(npFormulaMonthly(params));
+    return p;
   }
 
   /** 연도 추출 */
@@ -198,6 +297,7 @@ const PensionEngine = (() => {
    * @returns {object} result 구조 (PENSION_SIM.md 명세)
    */
   function run(params, actualData) {
+    params = resolveParams(params);   // LEAVE-001: DC·국민연금 자동 계산 (manual이면 그대로)
     const ad = actualData || {};
     const init = ad.initialBalances || {};
     const monthlyActual = ad.monthlyActual || {};
@@ -556,9 +656,10 @@ const PensionEngine = (() => {
     // 4. VOO 매도 & 분배
     const vooStartYM = params.voo?.startYM;
     if (!vooExhausted && vooStartYM && _ymLte(vooStartYM, ym)) {
-      const isVooMonth = _isVooSellMonth(ym, vooStartYM, params.voo.intervalWeeks);
-      if (isVooMonth && bal.VOO > 0) {
-        const sellAmt = Math.min(params.voo.priceKRW, bal.VOO);
+      // VOO-SELL-001: 3주 간격 매도 횟수 × 그 달 주가(VOO 수익률 반영). 남은 평가액보다 많이 팔지 않음.
+      const sellCount = _vooSellCount(ym, vooStartYM, params.voo.intervalWeeks);
+      if (sellCount > 0 && bal.VOO > 0) {
+        const sellAmt = Math.min(sellCount * _vooPriceAt(ym, params), bal.VOO);
         bal.해외주식 -= sellAmt;   // VOO는 해외주식 계좌 서브셋
         bal.VOO      -= sellAmt;
 
@@ -666,6 +767,10 @@ const PensionEngine = (() => {
     // IRP2 연금수령연차는 실제 인출개시(70세)와 별개로 퇴직 이듬해 1월부터 카운트 (§9-4)
     const irp2ReceiptStartYM = params.retire?.ym ? _toYM(_year(params.retire.ym) + 1, 1) : irp2StartYM;
 
+    // 7-0. 삼성생명 (구)개인연금 (OLDPEN-001) — 계좌 잔액 미차감 외부 소득, 비과세. payoutType 'none'이면 0.
+    const oldPensionMonthly = _oldPensionAt(ym, params);
+    withdrawal.oldPension = oldPensionMonthly;
+
     // 7-1. 연금저축 (비과세원금 우선 → 과세분, §9-9 계좌 자체 한도 병행 적용)
     if (_ymLte(withdrawStartYM, ym)) {
       const yr = _year(ym);
@@ -742,7 +847,7 @@ const PensionEngine = (() => {
       const npGross = (params.nationalPension?.monthly || 0) * inflationMultiplier;
       const irpGap = Math.max(
         0,
-        _monthlyTargetAt(ym, params, inflationMultiplier) - (withdrawal.taxFree + withdrawal.taxed + npGross + oCashEst)
+        _monthlyTargetAt(ym, params, inflationMultiplier) - (withdrawal.taxFree + withdrawal.taxed + npGross + oCashEst + oldPensionMonthly)
       );
 
       const irp1ReceiptYear = yr - _year(npStartYM) + 1;
@@ -1125,6 +1230,21 @@ const PensionEngine = (() => {
     return (balance / (11 - receiptYear)) * 1.2;
   }
 
+  /** 삼성생명 (구)개인연금 해당 월 수령액 (OLDPEN-001). 확정 N년형은 개시월부터 N×12개월, 종신형은 계속. */
+  function _oldPensionAt(ym, params) {
+    const op = params.oldPension;
+    const type = op?.payoutType;
+    if (!op || !type || type === 'none' || !op.startYM || _ymLt(ym, op.startYM)) return 0;
+    const monthly = op.monthlyByType?.[type] || 0;
+    const m = /^fixed(\d+)$/.exec(type);
+    if (m) {
+      const { y: sy, m: sm } = _parseYM(op.startYM);
+      const { y, m: mm } = _parseYM(ym);
+      if ((y - sy) * 12 + (mm - sm) >= parseInt(m[1], 10) * 12) return 0;
+    }
+    return monthly;
+  }
+
   /** 연금저축 남은 납입 한도 */
   function _pensionRoom(yearlyPension) {
     return Math.max(0, PS_ANNUAL_LIMITS.pension - yearlyPension);
@@ -1137,6 +1257,6 @@ const PensionEngine = (() => {
 
   // ─── 공개 API ────────────────────────────────────────────────────────────────
 
-  return { run, calcISATransfer, calcRiaAdjustedDeduction, calcRiaCapitalGainsTax };
+  return { run, calcISATransfer, calcRiaAdjustedDeduction, calcRiaCapitalGainsTax, resolveParams, dcBalanceAtRetire, npFormulaMonthly };
 
 })();

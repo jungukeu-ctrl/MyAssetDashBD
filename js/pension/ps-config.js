@@ -90,7 +90,23 @@ const PS_DEFAULT_PARAMS = {
   },
   retire: {
     ym:           '2031-01',    // 퇴직 (마스터플랜 6-A: 휴직 2029-01~2030-12 후 퇴직, SELFREL-006, 종전 2028-12)
-    severancePay: 160000000     // 퇴직금·DC 이전 적립금 대용값 (원, 2026-11-20 정정 1.6억 — DC 적립금 미확정, SELFREL-006, 종전 1.4억)
+    severancePay: 160000000,    // 퇴직금·DC 이전 적립금 대용값 (원, 2026-11-20 정정 1.6억 — DC 적립금 미확정, SELFREL-006, 종전 1.4억)
+    severanceMode: 'manual'     // LEAVE-001: 'manual'(기본, severancePay 사용) | 'dc'(아래 dc 가정으로 퇴직월 DC 평가액 자동 계산)
+  },
+  // ── 휴직·DC 자동 계산 (LEAVE-001, Notion HISTORY 2026-12-10 "2027 Next Career 휴직") ──────
+  // leave.startYM: 휴직 시작월(null=미사용). 휴직~퇴직 구간은 DC 적립·국민연금 기준소득이 줄어든다.
+  // 기본값은 모두 미사용(null/'manual')이라 기존 결과와 동일.
+  leave: {
+    startYM: null
+  },
+  dc: {
+    principal:          170000000,   // DC 전환 원금 (원, 2027 Q1 전환 가정)
+    convertYM:          '2027-03',
+    annualContribution: 15000000,    // 연 적립액 (원, 전환 해 기준)
+    raiseStartYear:     2028,        // 이 해부터 매년 적립액 인상
+    raiseRate:          0.05,
+    leaveRatio:         0.6,         // 휴직 중 적립 비율
+    rate:               null         // DC 수익률(연). null이면 rates.IRP2 사용
   },
   // ── 주택대출 상환 (PS-LOAN-001, Notion HISTORY 2026-12-03) ───────────────────
   // 입주자금 4.5억 중 대출 기본 3억(Notion 2026-11-24). 대출 실행 시 실제 금액으로 수정.
@@ -106,7 +122,34 @@ const PS_DEFAULT_PARAMS = {
   nationalPension: {
     startYM:  '2039-03',
     monthly:  1800000,          // 국민연금 월 수령액 (원)
-    startAge: 65                // 국민연금 개시 나이 (변수, startYM과 별개 트랙 — Phase2에서 동기화)
+    startAge: 65,               // 국민연금 개시 나이 (변수, startYM과 별개 트랙 — Phase2에서 동기화)
+    // LEAVE-001: 'manual'(기본, monthly 사용) | 'formula'(공단 급여산식, 아래 값으로 보정 후 휴직·퇴직 시점 반영)
+    calcMode: 'manual',
+    formula: {
+      histStartYM:   '2000-08',     // 가입 시작월 (총 316개월 = 2000-08 ~ 2026-11)
+      histEndYM:     '2026-11',
+      anchorEndYM:   '2034-01',     // 공단 예상액의 납부 종료(60세 직전, 86개월 남음)
+      anchorMonthly: 1904630,       // 공단 예상 노령연금 월액 (60세까지 납부 가정, 2026-12-10 조회)
+      aValue:        3194000,       // A값(전체 가입자 평균소득월액) 추정: 2025년 3,089,062원 × 1.034
+      currentIncome: 6590000,       // 현재 기준소득월액 (상한 659만원 가정, 2026-07~)
+      leaveRatio:    0.5            // 휴직 중 기준소득월액 비율 (통상급 50%)
+    }
+  },
+  // ── 삼성생명 (구)개인연금저축 (OLDPEN-001, Notion HISTORY 2026-12-10) ───────────
+  // 2000-07 가입 '개인연금저축노후적립연금보험'. 55세 이후 5년 이상 분할 수령 시 비과세,
+  // 사적연금 1,500만원 판정·건보 소득에서 제외. 계좌 잔액이 아닌 외부 소득으로 처리(국민연금과 같은 방식).
+  // payoutType 'none'(기본) = 미반영 → 기존 결과와 동일. 월액은 삼성생명 앱 예시(연금개시준비금 60,956,581원,
+  // 공시이율 5.0% 가정, 2026-12-10 조회) 명목 고정값.
+  oldPension: {
+    payoutType: 'none',          // 'none' | 'fixed5' | 'fixed10' | 'fixed15' | 'fixed20' | 'life10'
+    startYM:    '2029-07',       // 연금지급개시일 2029-07-21 (55세)
+    monthlyByType: {
+      fixed5:  1136664,
+      fixed10:  637313,
+      fixed15:  474116,
+      fixed20:  394887,
+      life10:   381346         // 종신(개인, 10년 보증)
+    }
   },
   withdrawal: {
     startAge:      57,          // 인출 시작 나이 (변수, 최소 55, 실질하한은 ISA만기 보정 적용) — 6-A 공백기 시작 2031-02 (SELFREL-006, 종전 61)
