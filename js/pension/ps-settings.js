@@ -150,7 +150,7 @@ const PensionSettings = (() => {
         { value: 'fixed15', label: '확정 15년 · 월 47.4만' },
         { value: 'fixed20', label: '확정 20년 · 월 39.5만' },
         { value: 'life10',  label: '종신(10년 보증) · 월 38.1만' }
-      ], p.oldPension?.payoutType || 'none'), `${p.oldPension?.startYM || '2029-07'} 개시 · 비과세 · 1,500만원·건보 소득 제외 · 월액은 삼성생명 앱 예시(공시이율 5%, 명목 고정)`)}
+      ], p.oldPension?.payoutType || 'fixed10'), `${p.oldPension?.startYM || '2029-07'} 개시 · 비과세 · 1,500만원·건보 소득 제외 · 월액은 삼성생명 앱 예시(공시이율 5%, 명목 고정)`)}
     </div>`;
   }
 
@@ -502,7 +502,7 @@ const PensionSettings = (() => {
     _setVal('ps-wd-phase2-age',   p.withdrawal.phase2StartAge ?? 61);
     _setVal('ps-wd-irp-monthly',  psFormatWonInput(p.withdrawal.irp2MonthlyTarget));
     _setVal('ps-wd-excess-mode',  p.withdrawal.excessMode);
-    _setVal('ps-oldpension-type', p.oldPension?.payoutType || 'none');
+    _setVal('ps-oldpension-type', p.oldPension?.payoutType || 'fixed10');
     _setVal('ps-wd-irp2-start-age', p.irp2.withdrawalStartAge);
 
     _setVal('ps-tax-deduct',     _pct(p.tax.deductRate));
