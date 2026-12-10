@@ -614,23 +614,14 @@ const PensionEngine = (() => {
       }
     }
 
-    // 5. VOO 시작 전 또는 소진 후: 연금저축 기본 납입 (100만/월) — 퇴직(§9-1) 전까지만
+    // 5. 연금저축 기본 납입 (급여, 100만/월) — 퇴직(§9-1) 전까지 VOO 매도 기간에도 계속 (CALC-BASE-001, 2026-12-10)
+    //    VOO 분배(§4)가 먼저 연금저축 25만을 채우므로 정상 매도월 합계 125만 × 12 = 1,500만(연금저축 한도)이고,
+    //    IRP1 25만 × 12 = 300만과 합쳐 연 1,800만원 상한을 넘지 않음. 한도는 _pensionRoom()으로 계속 캡.
     if (_ymLte(ym, params.retire?.ym || '9999-12')) {
-      if (vooExhausted || !vooStartYM || _ymLt(ym, vooStartYM || '9999-12')) {
-        if (!vooStartYM || _ymLt(ym, vooStartYM)) {
-          // VOO 시작 전: 연금저축 기본 납입
-          const base = params.pension.baseMonthly || 0;
-          const addBase = Math.min(base, _pensionRoom(yearlyPension));
-          bal.연금저축  += addBase;
-          yearlyPension += addBase;
-        } else if (vooExhausted) {
-          // VOO 소진 후
-          const base = params.pension.baseMonthly || 0;
-          const addBase = Math.min(base, _pensionRoom(yearlyPension));
-          bal.연금저축  += addBase;
-          yearlyPension += addBase;
-        }
-      }
+      const base = params.pension.baseMonthly || 0;
+      const addBase = Math.min(base, _pensionRoom(yearlyPension));
+      bal.연금저축  += addBase;
+      yearlyPension += addBase;
     }
 
     // 6. ISA → 연금저축 이전 (§9-3, 1회성) — ISA 만기 시점, "비과세원금" 버킷으로 분리 추적
