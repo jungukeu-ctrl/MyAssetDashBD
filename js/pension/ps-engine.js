@@ -718,8 +718,12 @@ const PensionEngine = (() => {
     // 5. 연금저축 기본 납입 (급여, 100만/월) — 퇴직(§9-1) 전까지 VOO 매도 기간에도 계속 (CALC-BASE-001, 2026-12-10)
     //    VOO 분배(§4)가 먼저 연금저축 25만을 채우므로 정상 매도월 합계 125만 × 12 = 1,500만(연금저축 한도)이고,
     //    IRP1 25만 × 12 = 300만과 합쳐 연 1,800만원 상한을 넘지 않음. 한도는 _pensionRoom()으로 계속 캡.
+    //    휴직 시작~퇴직월은 pension.leaveBaseMonthly(설정 시)로 대체 (LEAVE-004, 2026-12-10 — 휴직 중 급여 50%)
     if (_ymLte(ym, params.retire?.ym || '9999-12')) {
-      const base = params.pension.baseMonthly || 0;
+      const leaveYM5 = params.leave?.startYM || null;
+      const leaveBase = params.pension.leaveBaseMonthly;
+      const onLeave = leaveYM5 && _ymLte(leaveYM5, ym) && leaveBase != null && isFinite(leaveBase);
+      const base = onLeave ? Math.max(0, leaveBase) : (params.pension.baseMonthly || 0);
       const addBase = Math.min(base, _pensionRoom(yearlyPension));
       bal.연금저축  += addBase;
       yearlyPension += addBase;

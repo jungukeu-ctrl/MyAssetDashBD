@@ -301,6 +301,7 @@ const PensionSettings = (() => {
           ${_row('해외주식 잔액',    _readOnly('ps-init-overseas', _fmtWon(ib.해외주식 || 0)))}
           <div class="ps-divider"></div>
           ${_row('휴직 시작',   _textInput('ps-leave-start',   p.leave?.startYM || '',   'YYYY-MM (비우면 미사용)'), 'DC 적립·국민연금 기준소득이 휴직~퇴직 구간에 줄어듦 (LEAVE-001)')}
+          ${_row('휴직 중 월 납입액', _wonInput('ps-leave-base', p.pension.leaveBaseMonthly, true), '원/월 · 연금저축 기본납입, 휴직~퇴직 구간 (비우면 기본납입 그대로, LEAVE-004)')}
           ${_row('퇴직 시점',   _textInput('ps-retire-ym',     p.retire.ym,              'YYYY-MM'))}
           ${_row('퇴직금 방식', _selectInput('ps-retire-mode', [
             { value: 'manual', label: '직접 입력 (기본)' },
@@ -370,6 +371,7 @@ const PensionSettings = (() => {
     _bindNum('ps-wd-start-age',    v => ({ withdrawal: { startAge: v } }));
     _bindWon('ps-wd-monthly',      v => ({ withdrawal: { monthlyTarget: v } }));
     _bindNullableWon('ps-wd-phase1', v => ({ withdrawal: { phase1Target: v } }));
+    _bindNullableWon('ps-leave-base', v => ({ pension: { leaveBaseMonthly: v } }));
     _bindNum('ps-wd-phase2-age',   v => ({ withdrawal: { phase2StartAge: v } }));
     _bindWon('ps-wd-irp-monthly',  v => ({ withdrawal: { irp2MonthlyTarget: v } }));
     _bindSelect('ps-wd-excess-mode', v => ({ withdrawal: { excessMode: v } }));
@@ -538,6 +540,7 @@ const PensionSettings = (() => {
 
     _setVal('ps-retire-ym',      p.retire.ym);
     _setVal('ps-leave-start',    p.leave?.startYM || '');
+    _setVal('ps-leave-base',     p.pension.leaveBaseMonthly == null ? '' : psFormatWonInput(p.pension.leaveBaseMonthly));
     _setVal('ps-retire-mode',    p.retire.severanceMode || 'manual');
     _setVal('ps-natl-mode',      p.nationalPension.calcMode || 'manual');
     { const n = document.getElementById('ps-derived-note'); if (n) n.textContent = _derivedNoteText(p); }

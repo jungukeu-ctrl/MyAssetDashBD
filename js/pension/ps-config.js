@@ -80,7 +80,8 @@ const PS_DEFAULT_PARAMS = {
     priceKRW:      836000       // VOO 1주당 가격 (원) = 현재 주가($605.67) × 당일환율(1,380)
   },
   pension: {
-    baseMonthly: 1000000        // 연금저축 기본 납입 (VOO 분배 외, VOO 소진 후 사용)
+    baseMonthly: 1000000,       // 연금저축 기본 납입 (VOO 분배 외, VOO 소진 후 사용)
+    leaveBaseMonthly: null      // LEAVE-004: 휴직 시작~퇴직월 기본 납입 (원/월). null이면 baseMonthly 그대로. leave.startYM이 없으면 미사용
   },
   isa: {
     joinYM:              '2026-03',
@@ -105,7 +106,7 @@ const PS_DEFAULT_PARAMS = {
     annualContribution: 15000000,    // 연 적립액 (원, 전환 해 기준)
     raiseStartYear:     2028,        // 이 해부터 매년 적립액 인상
     raiseRate:          0.05,
-    leaveRatio:         0.6,         // 휴직 중 적립 비율
+    leaveRatio:         0.5,         // 휴직 중 적립 비율 — 잠정 50%(휴직 급여 50% 기준, 2026-12-10 종전 0.6). 회사 DC 규약 확인 후 확정 (Notion HISTORY 🔔)
     rate:               null         // DC 수익률(연). null이면 rates.IRP2 사용
   },
   // ── 주택대출 상환 (PS-LOAN-001, Notion HISTORY 2026-12-03) ───────────────────
