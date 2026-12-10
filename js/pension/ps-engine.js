@@ -54,19 +54,29 @@ const PensionEngine = (() => {
   /** 'YYYY-MM' 문자열 중 더 늦은 값 */
   function _ymMax(a, b) { return a > b ? a : b; }
 
-  /** 해당 월이 VOO 매도 월인지 판단
-   * intervalWeeks 주마다 1주 매도 → 한 달(약 4.33주) 안에 몇 번 매도?
-   * 간소화: startYM 부터 몇 번째 달인지 계산, intervalWeeks 기준 매도 월 여부
+  /**
+   * VOO-SELL-001 (2026-12-10): intervalWeeks 주마다 1주 매도 — startYM 첫 주를 0주차로 보고
+   * 이번 달(경과 k개월, 한 달 = 52/12주)에 들어가는 매도 횟수를 센다.
+   *   count(k) = ceil((k+1)·W/iw) − ceil(k·W/iw), W = 52/12
+   * 예) 3주 간격: 2, 1, 2, 1, 2, 1, 2, 2, ... → 24개월 35회(월 평균 약 1.44주).
+   * (종전 _isVooSellMonth는 3/4.33을 반올림해 매달 1회로 근사했음)
    */
-  function _isVooSellMonth(ym, startYM, intervalWeeks) {
+  function _vooSellCount(ym, startYM, intervalWeeks) {
     const { y: sy, m: sm } = _parseYM(startYM);
     const { y, m } = _parseYM(ym);
-    const monthsElapsed = (y - sy) * 12 + (m - sm);
-    if (monthsElapsed < 0) return false;
-    // intervalWeeks 주 = intervalWeeks/4.33 개월마다 매도
-    // 정수 기준: monthsElapsed % round(intervalWeeks/4.33) === 0
-    const intervalMonths = Math.round(intervalWeeks / 4.33);
-    return monthsElapsed % intervalMonths === 0;
+    const k = (y - sy) * 12 + (m - sm);
+    if (k < 0) return 0;
+    const per = (52 / 12) / Math.max(1, intervalWeeks || 1);
+    const eps = 1e-9;
+    return Math.ceil((k + 1) * per - eps) - Math.ceil(k * per - eps);
+  }
+
+  /** VOO 1주 원화 가격: 시작 가격(priceKRW, PS_START_YM 직전 스냅샷)에 VOO 수익률을 월 복리로 반영 */
+  function _vooPriceAt(ym, params) {
+    const { y: sy, m: sm } = _parseYM(PS_START_YM);
+    const { y, m } = _parseYM(ym);
+    const steps = (y - sy) * 12 + (m - sm) + 1;   // bal.VOO 성장과 같은 횟수(시작월 포함)
+    return (params.voo?.priceKRW || 0) * Math.pow(1 + psAnnualToMonthly(params.rates?.VOO || 0), Math.max(0, steps));
   }
 
   /** 연도 추출 */
@@ -556,9 +566,10 @@ const PensionEngine = (() => {
     // 4. VOO 매도 & 분배
     const vooStartYM = params.voo?.startYM;
     if (!vooExhausted && vooStartYM && _ymLte(vooStartYM, ym)) {
-      const isVooMonth = _isVooSellMonth(ym, vooStartYM, params.voo.intervalWeeks);
-      if (isVooMonth && bal.VOO > 0) {
-        const sellAmt = Math.min(params.voo.priceKRW, bal.VOO);
+      // VOO-SELL-001: 3주 간격 매도 횟수 × 그 달 주가(VOO 수익률 반영). 남은 평가액보다 많이 팔지 않음.
+      const sellCount = _vooSellCount(ym, vooStartYM, params.voo.intervalWeeks);
+      if (sellCount > 0 && bal.VOO > 0) {
+        const sellAmt = Math.min(sellCount * _vooPriceAt(ym, params), bal.VOO);
         bal.해외주식 -= sellAmt;   // VOO는 해외주식 계좌 서브셋
         bal.VOO      -= sellAmt;
 
