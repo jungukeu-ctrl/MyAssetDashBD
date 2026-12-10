@@ -636,7 +636,14 @@ const PensionEngine = (() => {
     // 6. ISA → 연금저축 이전 (§9-3, 1회성) — ISA 만기 시점, "비과세원금" 버킷으로 분리 추적
     const maturityYM = params.isaConversion?.maturityYM;
     if (!wd.isaConverted && maturityYM && _ymLte(maturityYM, ym)) {
-      bal.연금저축_비과세원금 += bal.ISA;
+      // §9-3-A (CALC-ISA-001): 추가 세액공제 받는 몫(전환액 10%, 최대 300만원)은 과세분(연금저축)으로,
+      // 나머지만 비과세원금 버킷으로. 전환 입금은 연 납입한도(yearlyPension)와 별개라 한도에 넣지 않음.
+      const isaAmt      = Math.max(0, bal.ISA);
+      const creditRate  = params.isaConversion?.creditRate ?? 0.10;
+      const creditCap   = params.isaConversion?.creditCap  ?? 3000000;
+      const taxedPart   = Math.min(isaAmt * creditRate, creditCap);
+      bal.연금저축          += taxedPart;
+      bal.연금저축_비과세원금 += bal.ISA - taxedPart;
       bal.ISA = 0;
       wd.isaConverted = true;
       // ISA 만기 시점에도 RIA 잔액이 남아있으면 자동 재가입/가속 이체 없이 경고만 기록 (ps-withdrawal.js에서 표시)
