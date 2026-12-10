@@ -316,6 +316,6 @@ const PensionSelfReliance = (() => {
     return { base, conservative: cons, error };
   }
 
-  return { compute, signalOf, gapInfo, conservativeParams, AGE_MIN, AGE_MAX };
+  return { compute, evaluate: _evaluate, signalOf, gapInfo, conservativeParams, AGE_MIN, AGE_MAX };
 
 })();
