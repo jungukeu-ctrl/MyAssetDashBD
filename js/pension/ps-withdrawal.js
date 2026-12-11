@@ -166,6 +166,28 @@ const PensionWithdrawal = (() => {
     };
   }
 
+  /**
+   * 나이 구간(그 나이 생일월 ~ 다음 생일월 전)의 대표월(targetYM). (PS-REPMONTH-001)
+   * 기본은 생일월이지만, 같은 구간 안에서 사적연금 실질 시작월(startAge+ISA 만기 보정)이나
+   * 삼성생명 구개인연금 시작월(고정, OLDPEN-001)이 더 늦게 걸리면 그 중 가장 늦은 달을 쓴다.
+   * 생일월만 쓰면 그 나이 구간 안에서 실제로 시작하는 인출을 "아직 적립 기간"으로 가리는
+   * 문제가 있었다(예: 55세 구간에 사적연금 2029-03·구개인연금 2029-07이 모두 걸리는 경우).
+   */
+  function _representativeYM(targetAge, params) {
+    const birthYM = psAgeToYM(targetAge);
+    const nextYM  = psAgeToYM(targetAge + 1);
+
+    const pensionStartYM = params.withdrawal?.startAge != null
+      ? _ymMax(psAgeToYM(params.withdrawal.startAge), params.isaConversion?.maturityYM || '0000-00')
+      : null;
+    const oldPensionYM = params.oldPension?.startYM || null;
+
+    let ym = birthYM;
+    if (pensionStartYM && pensionStartYM > ym && pensionStartYM < nextYM) ym = pensionStartYM;
+    if (oldPensionYM   && oldPensionYM   > ym && oldPensionYM   < nextYM) ym = oldPensionYM;
+    return ym;
+  }
+
   // ─── 메인 계산 함수 ─────────────────────────────────────────────────────────
 
   /**
@@ -177,7 +199,7 @@ const PensionWithdrawal = (() => {
   function calc(targetAge, psResult, params) {
     params = params || PS_DEFAULT_PARAMS;
 
-    const targetYM  = psAgeToYM(targetAge);
+    const targetYM  = _representativeYM(targetAge, params);
     const npStartYM = params.nationalPension.startYM;
     const rate      = _taxRate(params, targetYM);
     const ratePct   = Math.round(rate * 1000) / 10;
