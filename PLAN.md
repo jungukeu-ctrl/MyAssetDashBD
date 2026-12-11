@@ -231,6 +231,7 @@ asset-data/
 | BUG-FIREBASE | Firebase 저장 방식 PUT → PATCH 변경 — pension-tracker 키 보존 (PUT은 asset-data 전체 교체로 pension-tracker 삭제됨) | `firebase.js` | 2026-03-23 |
 | RIA-SNAP | kiwoom-ria(6598-2304) 스냅샷 지원 — eval[10] 차트/합계 반영 | `config.js`, `render.js` | 2026-03-24 |
 | BUG-RIA-INVEST | RIA 투자금 이중계산 수정 — _adjInvest 헬퍼: invest[0](해외)에서 RIA 매입금 차감, invest[10]에 매입금 반영, RIA 모달에 매입금액 입력 필드 추가 | `index.html`, `modal.js`, `render.js` | 2026-03-25 |
+| PS-REPMONTH-001 | 연금 인출 시뮬레이터 55세 화면 버그 수정 — 나이별 대표월(targetYM)이 생일월(2월)로 고정돼 55세 구간 안에서 더 늦게 시작하는 사적연금(startAge+ISA 만기 보정)·구개인연금(2029-07, 고정)이 반영 안 되던 문제. `_representativeYM()` 헬퍼로 그 구간 안 시작월 중 가장 늦은 달을 쓰도록 수정, 회귀 기준값 갱신(55세 구개인연금 연 7,647,756원 신규) | `ps-withdrawal.js`, `tools/regression/baseline.json` | 2026-12-11 (PR #149, 머지 76aefff) |
 | BUG-TOSS-INVEST | 선 그래프 총 투자금 점선에 toss 모으기 잔고 미반영 수정 — 최신 데이터 포인트에 toss-pension/overseas/obil/practice 잔고 합산. 해외→toss 이전 시 투자금 감소처럼 보이던 구조적 버그 해소 | `render.js` | 2026-03-26 |
 | BUG-TOSS-HISTORY | 선 그래프 투자금(점선) 과거 월별 toss 잔고 미반영 수정 — kiData.tossHistory 구조 추가, updateLineChart() 전체 구간 tossHistory 반영(최신 월 state 폴백), exportMonthlyXlsx() 월별투자금 시트 toss 합산. tossHistory는 JSON/엑셀 모달 적용 시 해당 월 자동 업데이트(별도 이력 모달 없음) | `index.html`, `modal.js`, `render.js`, `export.js` | 2026-03-26 |
 | RIA-FX | RIA 모달 개선 — ria-val-input 제거(평가 잔액은 키움 계좌 모달에서 자동 반영), 매입금액 환율 자동 계산(open.er-api.com, SPY 463.8826×52주×당일 USD/KRW), 기존 investVal 있으면 자동 채우기 생략 | `index.html`, `modal.js` | 2026-03-26 |
@@ -353,7 +354,7 @@ asset-data/
 ### 계산 정정 후속 (2026-12-10 발견)
 
 - [ ] CALC-ISA-002 (후보): ISA 전환 후 비과세원금 버킷의 운용수익도 비과세로 처리 중(`ps-engine.js` 비과세원금 성장, 약 503행). 실제로는 운용수익은 과세 대상이라 비과세 인출 가능액이 과대. 정책 확인 후 지시서 필요.
-- [ ] UI 후보: 연령별 값(자립률 카드·인출 시뮬레이터)이 매년 생일월(2월) 스냅샷이라는 안내 문구 추가 — 구개인연금 2029-07(만 55세) 개시가 "56세"부터 보이는 혼동 방지.
+- [ ] PS-REPMONTH-002 (후보): `ps-selfreliance.js`(자립률 카드)도 `psAgeToYM(age)` 생일월 스냅샷을 그대로 써서(114행) PS-REPMONTH-001과 같은 문제(55세 구간의 구개인연금 2029-07 미반영)가 남아 있음 — 인출 시뮬레이터(`ps-withdrawal.js`)만 `_representativeYM()`로 수정됨. 자립률 카드에도 같은 보정 적용 여부 결정 필요.
 - [ ] LEAVE-003 (후보): 비교 카드에 가계 현금흐름(휴직급여·위로금·보험료) 반영 여부 — 현재는 연금 자산만 비교.
 - [ ] 휴직안 확정 시 기본값 전환(leave.startYM·severanceMode·calcMode) 및 회귀 기준값 갱신.
 - [ ] Notion 작업 요청 ②(휴직안 5~7)·③(8~11)·④ 대기 — https://app.notion.com/p/43268e1fa04c81e3b34ee3a617c32a50
