@@ -19,8 +19,8 @@
       }
     },
     "lastRecord": {
-      "at": "2026-12-10T10:55:42.845Z",
-      "reason": "OLDPEN-002: 구개인연금 기본 지급형태 none→fixed10 (2026-12-10 결정)"
+      "at": "2026-12-11T03:36:54.229Z",
+      "reason": "PS-REPMONTH-001: 55세 구간 구개인연금 반영"
     },
     "rounding": "모든 금액은 Math.round 로 정수 원 단위 저장·비교 (연령별 값은 생일월 스냅샷의 월값×12 연 환산 후 반올림)",
     "scenarioDescriptions": {
@@ -65,7 +65,12 @@
           "healthIns": 0,
           "hiType": "피부양자",
           "pensionTax": 0,
-          "sources": {}
+          "sources": {
+            "구개인연금(삼성생명)": {
+              "gross": 7647756,
+              "tax": 0
+            }
+          }
         },
         "056": {
           "excessAnnualTotal": 0,
@@ -1162,7 +1167,12 @@
           "healthIns": 0,
           "hiType": "피부양자",
           "pensionTax": 0,
-          "sources": {}
+          "sources": {
+            "구개인연금(삼성생명)": {
+              "gross": 7647756,
+              "tax": 0
+            }
+          }
         },
         "056": {
           "excessAnnualTotal": 0,
@@ -2123,7 +2133,12 @@
           "healthIns": 0,
           "hiType": "피부양자",
           "pensionTax": 0,
-          "sources": {}
+          "sources": {
+            "구개인연금(삼성생명)": {
+              "gross": 7647756,
+              "tax": 0
+            }
+          }
         },
         "056": {
           "excessAnnualTotal": 0,
