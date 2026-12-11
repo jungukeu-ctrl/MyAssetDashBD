@@ -176,6 +176,7 @@ const PensionSettings = (() => {
         ${_row('RIA / ISA',   _numInput('ps-rate-ria',     _pct(p.rates.RIA),     0.1, 0, 30), '%/년')}
         ${_row('VOO',         _numInput('ps-rate-voo',     _pct(p.rates.VOO),     0.1, 0, 30), '%/년')}
         ${_row('물가상승률',  _numInput('ps-inflation-rate', _pct(p.inflation.annualRate), 0.1, 0, 10), '%/년 (인출목표·국민연금 실질가치 고정)')}
+        <p class="ps-setting-note ps-note-info">기본 5%(보수 기준). 높여 보더라도 최대 9%까지 권장, 그 이상은 낙관 시나리오 (RATE-001)</p>
       </div>
 
       <!-- 카드2: VOO 매도 설정 -->

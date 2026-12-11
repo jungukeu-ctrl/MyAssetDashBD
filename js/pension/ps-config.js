@@ -61,14 +61,16 @@ function psAttachWonInputFormatter(el) {
 
 // ─── 기본 파라미터 ────────────────────────────────────────────────────────────
 const PS_DEFAULT_PARAMS = {
+  // 수익률 기본값: 전 계좌 연 5% 보수 기준 (RATE-001, Notion HISTORY 2026-12-11). 높여도 최대 9% 권고.
+  // 종전: 연금저축·IRP1·해외주식·RIA·ISA 10%, IRP2·VOO 9%. dc.rate(null)은 IRP2를 따름.
   rates: {
-    연금저축: 0.10,
-    IRP1:     0.10,
-    IRP2:     0.09,
-    해외주식: 0.10,
-    RIA:      0.10,
-    ISA:      0.10,
-    VOO:      0.09
+    연금저축: 0.05,
+    IRP1:     0.05,
+    IRP2:     0.05,
+    해외주식: 0.05,
+    RIA:      0.05,
+    ISA:      0.05,
+    VOO:      0.05
   },
   inflation: {
     annualRate: 0.025   // 물가상승률 (연) — 인출/수령 목표액 실질가치 고정에 사용 (PS_START_YM 2026 기준 복리)
