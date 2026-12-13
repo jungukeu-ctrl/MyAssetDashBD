@@ -135,6 +135,18 @@ async function login(page, email, password) {
     const errText = await page.locator('#login-error').textContent().catch(() => null);
     throw new Error(`로그인 실패${errText ? ': ' + errText.trim() : ' (사유 확인 불가)'}`);
   }
+  // 로그인 직후(_hideLoginOverlay_)와 Firebase 데이터 로딩 완료(init→_initCore에서 kiData/state 설정)
+  // 사이에는 시간차가 있다. 이 틈에 모달을 조작하면 신규 월 항목이 전월 invest[]를 이어받지
+  // 못하고 0으로 초기화되는 사고가 난다(2026-12-13 실데이터 사고로 확인). 데이터 로딩까지 대기.
+  try {
+    await page.waitForFunction(
+      () => typeof kiData !== 'undefined' && kiData && Array.isArray(kiData.combined) && kiData.combined.length > 0
+        && typeof state !== 'undefined' && state && Object.keys(state).length > 0,
+      { timeout: 20000 }
+    );
+  } catch {
+    throw new Error('로그인 후 데이터(kiData/state) 로딩 확인 실패 — 20초 내에 초기화되지 않음. 운영 데이터 변경 위험이 있어 중단합니다.');
+  }
 }
 
 async function fillJsonModal(page, type, jsonStr) {

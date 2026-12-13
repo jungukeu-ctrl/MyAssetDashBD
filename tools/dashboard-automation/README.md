@@ -100,6 +100,35 @@ node tools/dashboard-automation/read.js --out /tmp/dash-snapshot.json
 - `screenshots/`는 실제 잔액이 찍힌 이미지이므로 `.gitignore`에 등록되어 있다. 임의로 git add 하지
   않는다. `read.js --out`으로 저장한 JSON도 실데이터를 담고 있으니 커밋하지 않는다.
 
+## 스크린샷 해석 원칙 (중요, 2026-12-13 확정)
+
+사용자가 보내는 스크린샷은 "대시보드의 어떤 입력모달 버튼이 받는 스냅샷/거래내역"인 경우가 대부분이다.
+값을 임의로 해석하지 말고, 반드시 다음 순서로 확인한다:
+
+1. 화면에 보이는 계좌명·숫자·거래내역 형태로 **어떤 입력 버튼(모달)용인지** 먼저 식별한다
+   (예: 토스 "모으기" 화면 → `toss_snapshot`, 키움 "계좌별 자산" → `kiwoom_snapshot`,
+   키움 "이체내역조회" → `kiwoom_transfer`, 삼성증권 거래내역 → `openPensionTransferModal`/
+   `applyTransferData` 등).
+2. 그 모달의 **파싱(`parse*`)·적용(`apply*`) 함수를 `js/modal.js`에서 직접 읽어** 어떤 필드가
+   무엇을 의미하는지, 절대값으로 덮어쓰는지(overwrite) 아니면 누적 더하기(additive)인지,
+   전월 값을 이어받는지(carry-forward) 확인한다. 추측하지 않는다.
+3. 특히 **`eval[]`(평가금액)과 `invest[]`(투자원금)는 갱신 방식이 다르다**:
+   - `eval[]`는 매달 새로 제출한 스냅샷 값으로만 채워지고, 전월 값을 이어받지 않는다
+     (그 달에 해당 계좌 스냅샷을 안 넣으면 그 달 `eval`은 0으로 보임 — 정상 동작).
+   - `invest[]`는 반대로 **전월 값을 이어받는 게 기본**이고(`_getOrCreateCombinedEntry`,
+     `js/modal.js:58-77`), 오직 거래내역(이체) 계열 모달(`kiwoom_transfer`,
+     `openPensionTransferModal`)을 통해서만 실제로 변경된다. `kiwoom_snapshot`(평가금액
+     스냅샷) 모달은 `invest[]`를 전혀 건드리지 않는다(`applyKiwoomResult()`, `js/modal.js:184-225`).
+   - `kiwoom_transfer`(원본 포맷)는 그 달 순변동을 **기존 값에 더하기만** 한다
+     (`entry.invest[idx] = (entry.invest[idx]||0) + delta`, `js/modal.js:437`) — 같은 거래내역을
+     두 번 넣으면 이중 계산된다(멱등 아님).
+   - `openPensionTransferModal`(삼성증권종합잔고거래내역)은 첫 달부터 이후 모든 달을
+     "전월 값 + 그 달 델타"로 **통째로 재계산**한다(`applyTransferData()`, `js/modal.js:754-792`) —
+     같은 JSON을 다시 넣어도 결과가 같다(멱등).
+4. (2026-12-13 실데이터 사고) `fill.js`가 로그인 직후 Firebase 데이터 로딩 완료를 기다리지 않고
+   모달을 조작해, 신규 월 항목의 `invest[]`가 전월 값을 이어받지 못하고 0으로 초기화된 사고가
+   있었다. `login()`에 데이터 로딩 대기를 추가해 재발을 막았다(이 README가 속한 커밋 참고).
+
 ## 문제 해결
 
 | 증상 | 원인 추정 |
