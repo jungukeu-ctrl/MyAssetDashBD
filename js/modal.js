@@ -65,6 +65,7 @@ function _getOrCreateCombinedEntry(ym, date) {
       date, month: ym,
       invest: prev ? [...(prev.invest || new Array(11).fill(0))] : new Array(11).fill(0),
       eval: new Array(11).fill(0),
+      submitted: {}, // 이번 달 실제로 제출된 eval 인덱스 기록 (DASHBOARD-REALTIME-001, 2026-12-13)
     };
     kiData.combined.push(entry);
     kiData.combined.sort((a, b) => (a.date || a.month || '').localeCompare(b.date || b.month || ''));
@@ -72,8 +73,16 @@ function _getOrCreateCombinedEntry(ym, date) {
     entry.date = date;
     if (!entry.eval) entry.eval = new Array(11).fill(0);
     else while (entry.eval.length < 11) entry.eval.push(0);
+    if (!entry.submitted) entry.submitted = {};
   }
   return entry;
+}
+
+// 어떤 eval 인덱스가 "이번 달 실제로 제출됐는지" 표시 — 미입력 안내(renderMissingUpdates)가 사용
+function _markEvalSubmitted(entry, idx) {
+  if (idx === null || idx === undefined) return;
+  if (!entry.submitted) entry.submitted = {};
+  entry.submitted[idx] = true;
 }
 
 function applyAiResult() {
@@ -207,6 +216,7 @@ function applyKiwoomResult() {
     const tossKey = KI_TOSS_PAIR[a.key];
     const tossVal = tossKey ? (state[tossKey]?.val || 0) : 0;
     entry.eval[idx] = a.balance + tossVal;
+    _markEvalSubmitted(entry, idx);
     if (tossKey) {
       if (!kiData.tossHistory) kiData.tossHistory = {};
       if (!kiData.tossHistory[tossKey]) kiData.tossHistory[tossKey] = {};
@@ -295,7 +305,9 @@ function applyPensionResult() {
     const info    = PENSION_SNAP_INFO[a.key];
     if (!info) return;
     const tossVal = info.tossKey ? (state[info.tossKey]?.val || 0) : 0;
+    if (info.evalIdx === null || info.evalIdx === undefined) return; // ISA는 evalIdx 없음(state로만 추적)
     entry.eval[info.evalIdx] = a.balance + tossVal;
+    _markEvalSubmitted(entry, info.evalIdx);
   });
   localStorage.setItem('kiwoom-data', JSON.stringify(kiData));
   scheduleGasSync_();
@@ -589,6 +601,7 @@ function applyIsaEvalModal() {
     else while (entry.eval.length < 11) entry.eval.push(0);
   }
   entry.eval[9] = val;
+  _markEvalSubmitted(entry, 9);
   localStorage.setItem('kiwoom-data', JSON.stringify(kiData));
   pushToGAS_();
   renderAll();

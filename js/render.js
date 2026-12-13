@@ -166,6 +166,26 @@ function renderAll() {
   });
 
   updateGoal();
+  renderMissingUpdates();
+}
+
+// ═══════════════════════════════════════════
+//  ★ 이번 달 미입력 계좌 안내 (DASHBOARD-REALTIME-001, 2026-12-13)
+//  read-only: eval[]/invest[] 값 자체는 건드리지 않고, entry.submitted 메타데이터만 읽는다.
+// ═══════════════════════════════════════════
+function renderMissingUpdates() {
+  const el = document.getElementById('missing-updates-banner');
+  if (!el) return;
+  const thisYm = new Date().toISOString().slice(0, 7);
+  const latest = kiData?.combined?.length ? kiData.combined[kiData.combined.length - 1] : null;
+  const isCurrentMonth = !!latest && (latest.month || (latest.date || '').slice(0, 7)) === thisYm;
+  const submitted = isCurrentMonth ? (latest.submitted || {}) : {};
+  const missingIdx = AI_NAMES.map((_, i) => i).filter(i => !submitted[i]);
+  if (!missingIdx.length) { el.style.display = 'none'; return; }
+  const names   = missingIdx.map(i => AI_NAMES[i]).join(', ');
+  const buttons = [...new Set(missingIdx.map(i => EVAL_INDEX_BUTTON[i]).filter(Boolean))].join(' · ');
+  el.style.display = 'block';
+  el.innerHTML = `⚠️ ${thisYm} 아직 업데이트 안 된 계좌: <b>${names}</b><br>필요한 입력: ${buttons}`;
 }
 
 // ═══════════════════════════════════════════
