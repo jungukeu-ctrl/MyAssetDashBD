@@ -1,3 +1,6 @@
 # 런타임 플래그 파일 (코드작성 훅)
 .claude/code-authorized
 node_modules/
+
+# DASHBOARD-AUTOMATION-001: 실 운영 데이터가 찍힌 스크린샷은 커밋하지 않음
+tools/dashboard-automation/screenshots/
