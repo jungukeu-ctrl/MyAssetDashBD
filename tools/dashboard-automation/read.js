@@ -83,8 +83,10 @@ async function main() {
     await login(page, email, password);
 
     // 로그인 후 앱이 Firebase에서 state/kiData를 불러올 때까지 대기
+    // (index.html은 classic <script>라 top-level let 변수가 window.*로 노출되지 않는다 —
+    //  page.evaluate 안에서는 bare 식별자로 접근해야 한다. window.state/window.kiData는 항상 undefined)
     await page.waitForFunction(
-      () => window.state && Object.keys(window.state).length > 0,
+      () => typeof state !== 'undefined' && state && Object.keys(state).length > 0,
       { timeout: 15000 }
     ).catch(() => {
       throw new Error('state 데이터를 확인할 수 없습니다 (앱 초기화 타임아웃)');
@@ -92,9 +94,9 @@ async function main() {
 
     const data = await page.evaluate(() => ({
       readAt: new Date().toISOString(),
-      state: window.state || null,
-      kiwoomLatest: (window.kiData && Array.isArray(window.kiData.combined) && window.kiData.combined.length)
-        ? window.kiData.combined[window.kiData.combined.length - 1]
+      state: (typeof state !== 'undefined') ? state : null,
+      kiwoomLatest: (typeof kiData !== 'undefined' && kiData && Array.isArray(kiData.combined) && kiData.combined.length)
+        ? kiData.combined[kiData.combined.length - 1]
         : null,
     }));
 
