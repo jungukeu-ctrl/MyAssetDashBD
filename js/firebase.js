@@ -252,8 +252,11 @@ function mergeGasData_(remote) {
     }
   }
 
-  // ── tossHistory 병합 (신규: remote에만 있는 월 추가, local 우선) ──
-  // local에 있는 값은 절대 덮어쓰지 않음 → 데이터 보전
+  // ── tossHistory 병합 (local/remote 중 더 큰 값 채택) ──
+  // CHART-MOBILE-001: 기존엔 local에 해당 월 키가 있으면 절대 덮어쓰지 않아,
+  // 한 기기가 과거에 캐시해둔 작은(오래된) 값이 Firebase가 이후 정정한 값보다
+  // 영구히 우선돼 그 기기에서만 수익률(%) 계산이 어긋나는 문제가 있었음.
+  // 두 값 중 큰 쪽을 채택(기존 "로컬 미반영 입력 보호" 의도 유지 + 정정값 반영).
   if (remoteKi && remoteKi.tossHistory) {
     var localTh  = (localKi && localKi.tossHistory) ? localKi.tossHistory : {};
     var remoteTh = remoteKi.tossHistory;
@@ -265,8 +268,10 @@ function mergeGasData_(remote) {
     Object.keys(remoteTh).forEach(function(k) {
       if (!mergedTh[k]) mergedTh[k] = {};
       Object.keys(remoteTh[k]).forEach(function(ym) {
-        if (!(ym in mergedTh[k])) {
-          mergedTh[k][ym] = remoteTh[k][ym];
+        var rv = remoteTh[k][ym];
+        var lv = mergedTh[k][ym];
+        if (!(ym in mergedTh[k]) || rv > lv) {
+          mergedTh[k][ym] = rv;
           thChanged = true;
         }
       });
