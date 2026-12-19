@@ -214,7 +214,13 @@ function applyKiwoomResult() {
     const idx     = KI_SNAP_IDX[a.key];
     if (idx === undefined) return;
     const tossKey = KI_TOSS_PAIR[a.key];
-    const tossVal = tossKey ? (state[tossKey]?.val || 0) : 0;
+    // CHART-MOBILE-004: state가 비었거나 0(로딩 전 적용 등)이면 이미 기록된 당월 tossHistory 양수 값을 유지.
+    // 기존엔 0이 당월 tossHistory를 덮어쓰고 eval에서도 토스 몫이 빠졌음. 실제 0인 계좌(toss-overseas)는 그대로 0.
+    let tossVal = tossKey ? (state[tossKey]?.val || 0) : 0;
+    if (tossKey && !(tossVal > 0)) {
+      const prevHist = kiData.tossHistory?.[tossKey]?.[ym] || 0;
+      if (prevHist > 0) tossVal = prevHist;
+    }
     entry.eval[idx] = a.balance + tossVal;
     _markEvalSubmitted(entry, idx);
     if (tossKey) {
