@@ -586,10 +586,18 @@ function _investWithToss(row, th) {
   // invest는 스냅샷(_hasToss)이든 xlsx이든 항상 toss 미포함 → 항상 더함
   const ym = (row.date || row.month || '').slice(0, 7);
   const inv = [...(row.invest || new Array(11).fill(0))];
-  inv[0] += th['toss-overseas']?.[ym] || 0;
-  inv[1] += th['toss-obil']?.[ym]     || 0;
-  inv[3] += th['toss-pension']?.[ym]  || 0;
-  inv[5] += th['toss-practice']?.[ym] || 0;
+  // 최신 월: tossHistory 값이 비었거나 0이어도 state 현재값과 큰 값 채택 (updateLineChart와 동일 폴백)
+  // — eval(_evalWithToss)은 최신 월에 토스 현재값이 이미 포함되므로 invest도 맞춰야 수익률이 튀지 않음 (CHART-MOBILE-002)
+  const lastRow = (typeof kiData !== 'undefined' && kiData?.combined?.length) ? kiData.combined[kiData.combined.length - 1] : null;
+  const isLatest = !!lastRow && (lastRow.date || lastRow.month || '').slice(0, 7) === ym;
+  const tv = (k) => {
+    const h = th[k]?.[ym] || 0;
+    return isLatest ? Math.max(state[k]?.val || 0, h) : h;
+  };
+  inv[0] += tv('toss-overseas');
+  inv[1] += tv('toss-obil');
+  inv[3] += tv('toss-pension');
+  inv[5] += tv('toss-practice');
   return inv;
 }
 
