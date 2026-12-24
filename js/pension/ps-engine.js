@@ -931,21 +931,18 @@ const PensionEngine = (() => {
       if (extraDraw < wanted) withdrawal.pensionLimitHit = true;
     }
 
-    // 7-5. O(리얼티인컴) DRIP ↔ 조건부 현금인출 전환 (PENSION_WITHDRAWAL.md §5)
-    // "IRP1·IRP2가 둘 다 소진되어 목표 생활비 부족분이 발생하는 시점"부터 영구 전환(되돌리지 않음).
-    // overallShortfall > 0 단독으로는 61세(인출 시작)~64세 구간에서 연금저축 §9-6 연 1,500만원
-    // 캡(IRP는 아직 손도 안 댄 상태)만으로도 상시 양수가 되어 조기 오발동하므로,
-    // IRP1·IRP2 잔액이 실제로 소진된 경우에만(bal.IRP1<=0 && bal.IRP2<=0) 전환 판정한다.
-    if (wd.oDripActive && withdrawal.overallShortfall > 0 && bal.IRP1 <= 0 && bal.IRP2 <= 0) {
-      wd.oDripActive = false;
-    }
+    // 7-5. O(리얼티인컴) 배당 사용 ↔ 재투자 (PENSION_WITHDRAWAL.md §5, 2026-12-24 결정으로 개정)
+    // Notion HISTORY "퇴직 후 인출 순서 확정"(2026-12-24): IRP1·IRP2 완전 소진 여부와 무관하게,
+    // 매달 그 달 생활비 부족분(overallShortfall, §7-2 IRP 갭필링 이후 값)만큼만 배당 세후액을
+    // 현금으로 쓰고 남는 배당은 재투자한다 — 매달 재판단하는 가역적 로직(영구 전환 아님).
+    // 과거의 "IRP1·IRP2 둘 다 소진 시 영구 전환" 스위치는 이 결정으로 폐기됐다.
+    // wd.oDripActive는 더 이상 영구 상태가 아니라 "이번 달 전액 재투자였는지"를 나타내는
+    // 매달 재계산값이다(§7-2 oCashEst 추정·ps-withdrawal.js 표시용으로 의미 유지).
 
     // 7-5a. O 배당 현금 사용 시작 (SELFREL-008) — oDripActive와 분리된 상태(oCashUse).
     // realty.cashUseStartAge(만 나이)가 설정되면 max(그 나이 생일월, 인출 시작월)부터 O 배당을 현금으로
     // 사용(재투자 중단, 주수 고정)한다. 영구 전환(되돌리지 않음). null/미설정이면 이 블록은 동작하지 않아
-    // 기존 동작과 완전히 동일하다.
-    // 주의: oDripActive=false(= IRP1·IRP2 소진)와 달리 §7-6 해외주식 매도는 일으키지 않는다 — 배당만 쓰고
-    // O 주식은 보유한다는 계획(마스터플랜 6-A)이며, 같은 스위치로 묶으면 부족분 때문에 O가 청산된다.
+    // 기존 동작과 완전히 동일하다. 위 §7-5(2026-12-24 개정)와는 독립적인 별개 기능 — 같은 스위치로 묶지 않는다.
     if (!wd.oCashUse) {
       const cashAge = params.realty?.cashUseStartAge;
       if (cashAge != null && isFinite(cashAge) && _ymLte(_ymMax(psAgeToYM(cashAge), withdrawStartYM), ym)) {
@@ -958,28 +955,52 @@ const PensionEngine = (() => {
     const realtyWithholding = params.realty?.withholdingRate || 0.15;
     const realtyAfterTaxUSD = realtyDivUSD * (1 - realtyWithholding);
     const realtyDivKRW      = realtyDivUSD * realtyFxRate;
+    const realtyAfterTaxKRW = realtyAfterTaxUSD * realtyFxRate;
 
-    if (wd.oDripActive && !wd.oCashUse) {
-      // 재투자 구간: 세후 배당으로 shares 추가 매수, 생활비 인출액에는 미포함
+    if (wd.oCashUse) {
+      // SELFREL-008: 전액 현금 사용, 재투자 없음 (기존 동작 그대로, §7-5 개정과 무관)
+      withdrawal.realty = Math.round(realtyAfterTaxKRW);
+      withdrawal.overallShortfall = Math.max(0, withdrawal.overallShortfall - withdrawal.realty);
+      wd.oDripActive = false;
+    } else if (_ymLte(withdrawStartYM, ym)) {
+      // §7-5(2026-12-24 결정, 인출 시작 이후에만): 그 달 부족분만큼만 현금 사용, 나머지는 재투자(매달 재판단).
+      // 인출 시작 전(withdrawStartYM 이전)은 phase1Target(§6)이 항상 양수라 overallShortfall이
+      // 상시 양수가 되므로, 이 블록을 인출 시작 전까지 적용하면 은퇴 전부터 O 지분이 조기 소진된다
+      // (2026-12-24 구현 중 발견·수정, 회귀 테스트로 확인) — 인출 시작 전은 아래 else에서 전액 재투자 유지.
+      const cashUseKRW  = Math.max(0, Math.min(withdrawal.overallShortfall, realtyAfterTaxKRW));
+      const reinvestKRW = realtyAfterTaxKRW - cashUseKRW;
+      if (cashUseKRW > 0) {
+        withdrawal.realty = Math.round(cashUseKRW);
+        withdrawal.overallShortfall = Math.max(0, withdrawal.overallShortfall - cashUseKRW);
+      }
+      if (reinvestKRW > 0 && realty.price > 0 && realtyFxRate > 0) {
+        realty.shares += (reinvestKRW / realtyFxRate) / realty.price;
+      }
+      wd.oDripActive = cashUseKRW <= 0;
+    } else {
+      // 인출 시작 전: 전액 재투자 (기존 동작과 동일)
       if (realty.price > 0) {
         realty.shares += realtyAfterTaxUSD / realty.price;
       }
-    } else {
-      // 현금인출 구간(IRP 소진 전환 또는 SELFREL-008 현금 사용): shares 고정, 세후 배당을 생활비 부족분에 반영 (financialIncomeLimit 캡 미적용)
-      withdrawal.realty = Math.round(realtyAfterTaxUSD * realtyFxRate);
-      withdrawal.overallShortfall = Math.max(0, withdrawal.overallShortfall - withdrawal.realty);
+      wd.oDripActive = true;
     }
 
     // 7-6. 해외주식 계좌 잔액 매도 (VOO 제외 — VOO는 §4에서 별도 관리) —
-    // Phase2(IRP1·IRP2 소진, oDripActive=false) 이후에도 O 배당만으로 부족분을 못 메우면
-    // "기타(non-VOO/non-O)" 잔액을 먼저 소진하고, 그래도 부족하면 O(bal.realty.shares)를
-    // 비례 차감해 실제로 매도한다.
+    // "IRP1·IRP2가 둘 다 소진된(bal<=0) 뒤에도" O 배당만으로 부족분을 못 메우면 "기타
+    // (non-VOO/non-O)" 잔액을 먼저 소진하고, 그래도 부족하면 O(bal.realty.shares)를 비례
+    // 차감해 실제로 매도한다 — 2026-12-24 결정 구현 중, 이 트리거를 "매달 부족하면 매도"로
+    // 완화했다가 IRP 연금수령한도(§9-9) 제약으로 은퇴 기간 내내 반복되는 구조적 부족분을
+    // 메우려 해외주식·O 지분이 65~68세에 전부 청산되고 100세 총자산이 6.7억→0원이 되는
+    // 결함을 회귀 테스트로 발견. 사용자 확인(2026-12-24, 자산 보존 우선): 이 §7-6 트리거는
+    // 기존 "IRP1·IRP2 완전 소진 후에만 매도"로 되돌리고, 그 전까지 못 채운 부족분은 기존처럼
+    // 경고만 표시한다. §7-5(IRP 수식은 그대로, 부족하면 배당 먼저 쓰고 남는 배당은 재투자)만
+    // 이번 결정대로 적용한다.
     // ⚠️ bal.해외주식은 VOO·O를 뺀 나머지가 매달 파생 재계산되는 구조(§1 nonVoo)라,
     // O를 건드리지 않고 총액만 깎으면 다음 달 파생 계산에서 nonVoo가 0으로 클램프되며
     // 차감분이 "부활"하는 결함이 있음(2026-07-17 동적 시뮬레이션으로 확인, 정적 리뷰로는
     // 발견 안 됨). 반드시 아래 방식(기타 우선 소진 → O shares 비례 차감)으로 구현할 것 —
     // bal.해외주식을 sellAmt만큼 직접 빼는 방식은 금지.
-    if (!wd.oDripActive && withdrawal.overallShortfall > 0) {
+    if (bal.IRP1 <= 0 && bal.IRP2 <= 0 && withdrawal.overallShortfall > 0) {
       const otherNow    = Math.max(0, bal.해외주식 - bal.VOO - priorRealtyKRW);
       const sellCeiling = otherNow + priorRealtyKRW;   // VOO 제외
       const sellAmt     = Math.min(withdrawal.overallShortfall, sellCeiling);
@@ -1212,7 +1233,7 @@ const PensionEngine = (() => {
       irp2LimitYear:      0,
       irp2LimitAmt:       0,
       irp2WithdrawnYear:  0,
-      oDripActive:        true,  // O(리얼티인컴) DRIP 재투자 활성 여부 (§5), 기본 true — IRP1·IRP2 소진 후 false로 영구 전환
+      oDripActive:        true,  // O(리얼티인컴) 이번 달 전액 재투자 여부 (§5, 2026-12-24 결정) — 매달 재계산, 영구 상태 아님
       oCashUse:           false, // O 배당 현금 사용 여부 (SELFREL-008) — realty.cashUseStartAge 도달 시 true로 영구 전환(해외주식 매도와 무관)
       oDripYear:          0,
       oDripYearlyGross:   0,
