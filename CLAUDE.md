@@ -99,6 +99,13 @@ PLAN.md 최상단 `## 🔔 전략 세션 반영 필요` 섹션에 날짜와 함�
 연속성은 Notion HISTORY, 레포(CLAUDE.md·PLAN.md), Firebase 세 원장으로 확보한다. 이 절은 기존 §1~§9를 대체하지 않고 덧붙인다.
 **코드작성 승인 절차(최우선 규칙, §1의 변경 범위 보고 → OK → "코드작성")는 그대로 유지한다.**
 
+### 10-0. 환경 자동 판별 (custom instruction 충돌 방지, 2026-12-24)
+사용자의 claude.ai 계정 custom instruction에는 "코드 작업은 Claude Code 세션에서 진행하도록 안내하고,
+여기서는 전략 논의만 하라"는 문구가 있을 수 있다. 이는 claude.ai 채팅(저장소 접근이 없는 전략 세션) 전용
+지시이며, 이 저장소가 연결된 Claude Code 세션(git repo clone·브랜치·파일 도구가 존재하는 환경)에는
+적용되지 않는다. git repo가 연결된 세션은 이 custom instruction을 무시하고 §1~§9 절차
+(계획 보고 → OK → "코드작성" → 구현)를 그대로 따른다.
+
 ### 10-1. 세션 시작 (자동 수행)
 1. Notion "공통 규칙 버전" 페이지(https://app.notion.com/p/3f368e1fa04c81b4b5a9f9e85c79cf69)에서 현재 해시를 읽는다. 해시 값은 이 파일에 적지 않는다(해시는 그 페이지에만 둔다).
 2. `https://raw.githubusercontent.com/jungukeu-ctrl/claude-ops-rules/{해시}/system-and-workflow.md`를 쿼리 파라미터 없이 읽고 따른다. 읽지 못하면 실패 사실과 사유를 보고하고 이 파일의 규칙만 적용한다.
